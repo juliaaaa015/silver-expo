@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-09T13:45:13.552074+08:00",
-  "updateStatus": "本次成功檢查 1 個來源，未能更新 3 個來源，新增 0 筆，修改 0 筆展期。",
+  "lastUpdated": "2026-12-09T13:59:11.998340+08:00",
+  "updateStatus": "共檢查 21 個來源，成功 2 個，未確認或失敗 19 個，新增 0 筆展覽。",
   "exhibitions": [
     {
       "id": "dmea-2027",
@@ -100,5 +100,133 @@
       "lastChecked": "2026-12-09"
     }
   ],
-  "lastAttempted": "2026-12-09T13:45:13.552074+08:00"
+  "lastAttempted": "2026-12-09T13:59:11.998340+08:00",
+  "sourceReports": [
+    {
+      "source": "atlife",
+      "name": "臺灣輔具暨長期照護大展",
+      "status": "success",
+      "message": "辨識 1 筆，新增 0 筆"
+    },
+    {
+      "source": "medical-taiwan",
+      "name": "台灣國際醫療暨健康照護展",
+      "status": "failed",
+      "message": "官網不允許自動擷取"
+    },
+    {
+      "source": "hcr",
+      "name": "日本國際福祉機器展",
+      "status": "unconfirmed",
+      "message": "未取得可確認的展期資料"
+    },
+    {
+      "source": "dmea",
+      "name": "德國數位醫療展",
+      "status": "success",
+      "message": "辨識 2 筆，新增 0 筆"
+    },
+    {
+      "source": "rehacare",
+      "name": "德國復健照護展",
+      "status": "unconfirmed",
+      "message": "未取得可確認的展期資料"
+    },
+    {
+      "source": "medica",
+      "name": "德國國際醫療展",
+      "status": "unconfirmed",
+      "message": "未取得可確認的展期資料"
+    },
+    {
+      "source": "himss",
+      "name": "HIMSS 全球醫療資訊展",
+      "status": "unconfirmed",
+      "message": "未取得可確認的展期資料"
+    },
+    {
+      "source": "whx-dubai",
+      "name": "杜拜世界醫療展",
+      "status": "failed",
+      "message": "HTTP Error 403: Forbidden"
+    },
+    {
+      "source": "care-show",
+      "name": "英國照護展",
+      "status": "unconfirmed",
+      "message": "未取得可確認的展期資料"
+    },
+    {
+      "source": "health-plus-care",
+      "name": "英國健康照護展",
+      "status": "failed",
+      "message": "無法確認擷取權限"
+    },
+    {
+      "source": "abilities-expo",
+      "name": "美國輔具展",
+      "status": "unconfirmed",
+      "message": "未取得可確認的展期資料"
+    },
+    {
+      "source": "reha-homecare",
+      "name": "韓國復健居家照護展",
+      "status": "unconfirmed",
+      "message": "未取得可確認的展期資料"
+    },
+    {
+      "source": "kimes",
+      "name": "韓國國際醫療器材展",
+      "status": "unconfirmed",
+      "message": "未取得可確認的展期資料"
+    },
+    {
+      "source": "medical-fair-asia",
+      "name": "亞洲國際醫療展",
+      "status": "unconfirmed",
+      "message": "未取得可確認的展期資料"
+    },
+    {
+      "source": "medical-fair-thailand",
+      "name": "泰國國際醫療展",
+      "status": "unconfirmed",
+      "message": "未取得可確認的展期資料"
+    },
+    {
+      "source": "medical-fair-india",
+      "name": "印度國際醫療展",
+      "status": "unconfirmed",
+      "message": "未取得可確認的展期資料"
+    },
+    {
+      "source": "expomed",
+      "name": "土耳其國際醫療展",
+      "status": "unconfirmed",
+      "message": "未取得可確認的展期資料"
+    },
+    {
+      "source": "santexpo",
+      "name": "法國健康醫療展",
+      "status": "unconfirmed",
+      "message": "未取得可確認的展期資料"
+    },
+    {
+      "source": "healthcare-week",
+      "name": "澳洲醫療照護展",
+      "status": "failed",
+      "message": "無法確認擷取權限"
+    },
+    {
+      "source": "eldercare",
+      "name": "日本高齡照護展",
+      "status": "unconfirmed",
+      "message": "未取得可確認的展期資料"
+    },
+    {
+      "source": "healthcare-expo-taiwan",
+      "name": "台灣醫療科技展",
+      "status": "unconfirmed",
+      "message": "未取得可確認的展期資料"
+    }
+  ]
 }
