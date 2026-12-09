@@ -1,0 +1,753 @@
+
+/* 🎀 Silver Expo — 草莓牛奶風格 */
+
+:root {
+  --pink: #f8dce5;
+  --rose: #a65370;
+  --cream: #fff8f6;
+  --text: #59434b;
+  --muted: #80636e;
+  --white: #ffffff;
+  --shadow: 0 8px 25px rgba(166,83,112,.09);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont,
+    "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  color: var(--text);
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(#edc4d5 1.5px, transparent 1.5px);
+  background-size: 25px 25px;
+  line-height: 1.7;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button, select {
+  cursor: pointer;
+}
+
+button, a, input, select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid var(--rose);
+  outline-offset: 4px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* 🫧 漂浮背景裝飾 */
+
+.decorations {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.deco {
+  position: absolute;
+  color: #e7a8c0;
+  opacity: .45;
+  font-size: 30px;
+  animation: float 6s ease-in-out infinite;
+}
+
+.d1 { top: 12%; left: 3%; }
+.d2 { top: 25%; right: 4%; }
+.d3 { top: 45%; left: 2%; }
+.d4 { top: 65%; right: 3%; }
+.d5 { top: 80%; left: 5%; }
+.d6 { top: 35%; right: 8%; }
+.d7 { top: 90%; right: 6%; }
+.d8 { top: 55%; left: 5%; }
+.d9 { top: 8%; right: 10%; }
+.d10 { top: 75%; left: 9%; }
+
+.deco:nth-child(even) {
+  animation-delay: -3s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(8deg);
+  }
+}
+
+/* 🎀 頁首 */
+
+.header {
+  position: relative;
+  text-align: center;
+  padding: 22px 16px;
+  background: linear-gradient(135deg,
+    #fff7fa, #f8dce5, #fff0f5);
+  border-bottom: 3px dashed #edb9ce;
+}
+
+.brand {
+  font-size: 29px;
+  font-weight: 800;
+  color: var(--rose);
+  letter-spacing: 2px;
+}
+
+.header p {
+  margin: 4px 0;
+  color: var(--muted);
+  letter-spacing: 3px;
+}
+
+.container {
+  position: relative;
+  width: min(1100px, 92%);
+  margin: 30px auto;
+}
+
+/* 🌷 首頁歡迎區 */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 45px 20px;
+  border: 2px solid #efc3d4;
+  outline: 4px dotted #f0d0df;
+  outline-offset: 5px;
+  border-radius: 36px;
+  background: linear-gradient(145deg,
+    #fffafd, #fce2ec, #fff1e9);
+  box-shadow: var(--shadow);
+}
+
+.hero::before,
+.hero::after {
+  position: absolute;
+  content: "♡";
+  font-size: 130px;
+  color: #ffffff80;
+  pointer-events: none;
+}
+
+.hero::before {
+  top: -40px;
+  left: -10px;
+  transform: rotate(-25deg);
+}
+
+.hero::after {
+  bottom: -55px;
+  right: -10px;
+  transform: rotate(25deg);
+}
+
+.hero-ribbon {
+  font-size: 58px;
+  color: #d88eac;
+  line-height: 1;
+}
+
+.hero-label {
+  display: inline-block;
+  margin: 18px 0 0;
+  padding: 5px 18px;
+  border-radius: 30px;
+  background: #ffffffaa;
+  color: var(--rose);
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 6vw, 52px);
+  color: var(--rose);
+  letter-spacing: 5px;
+  margin: 12px 0 0;
+}
+
+.hero-subtitle {
+  color: #98617a;
+  font-size: 15px;
+  letter-spacing: 2px;
+}
+
+.hero p {
+  font-size: 18px;
+  margin: 18px 0 8px;
+}
+
+.hero .hero-description {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.hero-flowers {
+  margin-top: 20px;
+  font-size: 25px;
+  letter-spacing: 8px;
+}
+
+/* 🍬 統計卡片 */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin: 35px 0;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 10px;
+  border-radius: 24px;
+  border: 3px solid #ffffff;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.stat-icon {
+  font-size: 29px;
+}
+
+.stat-card strong {
+  font-size: 34px;
+  color: var(--text);
+}
+
+.stat-card span:last-child {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.stat-pink { background: #f8dce5; }
+.stat-purple { background: #e9dff5; }
+.stat-peach { background: #fce4d8; }
+.stat-mint { background: #dcede3; }
+
+/* 🌸 區塊標題 */
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 20px;
+  color: var(--rose);
+}
+
+.section-heading h2 {
+  font-size: 23px;
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+.section-heading > span {
+  font-size: 25px;
+}
+
+/* 🧸 展覽分類 */
+
+.category-section {
+  margin: 35px 0;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.category-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 25px 10px;
+  min-height: 165px;
+  border: 3px solid white;
+  border-radius: 26px;
+  color: var(--text);
+  box-shadow: var(--shadow);
+  transition: transform .2s, box-shadow .2s;
+}
+
+.category-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px #c88ba333;
+}
+
+.category-card:active {
+  transform: scale(.97);
+}
+
+.category-icon {
+  font-size: 37px;
+}
+
+.category-card strong {
+  font-size: 19px;
+}
+
+.category-card small {
+  font-size: 11px;
+  color: #705560;
+}
+
+.category-decoration {
+  position: absolute;
+  right: 10px;
+  bottom: -12px;
+  font-size: 65px;
+  color: #ffffff88;
+}
+
+.category-assist { background: #faddd2; }
+.category-care { background: #e9dff5; }
+.category-remote { background: #fff0cf; }
+.category-smart { background: #dcede3; }
+
+.category-card.active {
+  border-color: var(--rose);
+}
+
+/* 💗 搜尋及篩選 */
+
+.filter-panel {
+  padding: 26px;
+  border-radius: 30px;
+  background: #fffdfd;
+  border: 2px solid #f1cddc;
+  box-shadow: var(--shadow);
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: #805568;
+  margin-bottom: 7px;
+}
+
+input, select {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 15px;
+  border: 1.5px solid #edc6d5;
+  border-radius: 17px;
+  background: #fff7fa;
+  color: var(--text);
+  font-size: 16px;
+}
+
+input::placeholder {
+  color: #947580;
+}
+
+input:focus, select:focus {
+  border-color: #c77c9b;
+  background: white;
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+  margin-top: 20px;
+}
+
+.reset-button {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 22px;
+  padding: 12px;
+  border: none;
+  border-radius: 20px;
+  background: #f8dce5;
+  color: #88435d;
+  font-weight: 700;
+  transition: background .2s;
+}
+
+.reset-button:hover {
+  background: #efbfd1;
+}
+
+/* 🎀 蝴蝶結分隔線 */
+
+.ribbon-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 32px 0;
+  font-size: 30px;
+}
+
+.ribbon-divider span {
+  flex: 1;
+  border-top: 3px dotted #e8b3c9;
+}
+
+/* 🎟️ 展覽資訊卡片 */
+
+.list-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.list-toolbar p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.list-toolbar select {
+  width: auto;
+  max-width: 100%;
+}
+
+.exhibition-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.exhibition-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  background: white;
+  border: 1.5px solid #efc9d8;
+  border-top: 7px solid #efbdd1;
+  border-radius: 26px;
+  box-shadow: var(--shadow);
+  transition: transform .2s;
+}
+
+.exhibition-card::after {
+  content: "୨୧";
+  position: absolute;
+  right: 14px;
+  top: 6px;
+  color: #edc2d4;
+  font-size: 25px;
+  pointer-events: none;
+}
+
+.exhibition-card:hover {
+  transform: translateY(-3px);
+}
+
+.exhibition-card h3 {
+  color: #8e4865;
+  font-size: 21px;
+  margin: 15px 0 10px;
+  overflow-wrap: anywhere;
+}
+
+.exhibition-card p {
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}
+
+.card-tags, .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 10px 0;
+}
+
+.tag, .badge, .status-badge {
+  display: inline-block;
+  width: fit-content;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  background: #f8dce5;
+  color: #85445d;
+}
+
+.tag-assist { background: #faddd2; }
+.tag-care { background: #e9dff5; }
+.tag-remote { background: #fff0cf; }
+.tag-smart { background: #dcede3; }
+
+.status-upcoming {
+  background: #dcede3;
+  color: #3e7050;
+}
+
+.status-ongoing {
+  background: #fff0cf;
+  color: #805e25;
+}
+
+.status-ended {
+  background: #eee9ed;
+  color: #756772;
+}
+
+.status-unknown {
+  background: #e9dff5;
+  color: #6f508c;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+.exhibition-card a {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 18px;
+  background: #a65370;
+  color: white;
+  text-decoration: none;
+  text-align: center;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.exhibition-card a:hover {
+  background: #87405a;
+}
+
+/* 🧸 查無資料 */
+
+#empty-state {
+  text-align: center;
+  padding: 45px 20px;
+  border-radius: 26px;
+  background: #fff7fa;
+  border: 2px dashed #edc2d4;
+}
+
+#empty-state span {
+  font-size: 55px;
+}
+
+#error-message {
+  padding: 20px;
+  border-radius: 18px;
+  background: #fce3e6;
+  color: #943e50;
+}
+
+/* 💌 更新資訊 */
+
+.update-panel {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  margin: 35px 0;
+  padding: 25px;
+  border: 2px dashed #e9b6cc;
+  border-radius: 26px;
+  background: linear-gradient(135deg,
+    #fff9fb, #f9e3ec);
+}
+
+.update-icon {
+  font-size: 38px;
+}
+
+.update-panel h3 {
+  margin: 0;
+  color: var(--rose);
+}
+
+.update-panel p {
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+}
+
+.update-panel small {
+  color: var(--muted);
+}
+
+/* ♡ 頁尾 */
+
+.footer {
+  position: relative;
+  text-align: center;
+  padding: 35px 20px;
+  background: linear-gradient(180deg,
+    #fbe6ee, #fff0f5);
+  border-top: 3px dashed #e9b6cc;
+  color: #805568;
+}
+
+.footer h2 {
+  color: var(--rose);
+  margin: 8px 0;
+}
+
+.footer p {
+  margin: 6px 0;
+}
+
+.footer-decoration {
+  font-size: 25px;
+  letter-spacing: 8px;
+  color: #c77c9b;
+}
+
+.footer-hearts {
+  font-size: 24px;
+  letter-spacing: 10px;
+  color: #d88eac;
+  margin-top: 15px;
+}
+
+/* 🌷 返回頂端 */
+
+.back-to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 24px;
+  z-index: 10;
+  width: 48px;
+  height: 48px;
+  border: 3px solid white;
+  border-radius: 50%;
+  background: var(--rose);
+  color: white;
+  font-size: 24px;
+  box-shadow: var(--shadow);
+}
+
+/* 📱 RWD 響應式設計 */
+
+@media (max-width: 800px) {
+
+  .stats-grid,
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .filter-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .exhibition-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 35px 15px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .container {
+    width: 91%;
+    margin: 22px auto;
+  }
+
+  .brand {
+    font-size: 24px;
+  }
+
+  .hero h1 {
+    letter-spacing: 2px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .hero-flowers {
+    letter-spacing: 4px;
+  }
+
+  .stats-grid,
+  .category-grid {
+    gap: 10px;
+  }
+
+  .category-card {
+    min-height: 150px;
+  }
+
+  .filter-panel {
+    padding: 18px;
+  }
+
+  .filter-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading h2 {
+    font-size: 20px;
+  }
+
+  .list-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .list-toolbar select {
+    width: 100%;
+  }
+
+  .update-panel {
+    padding: 18px;
+    gap: 10px;
+  }
+
+  .deco {
+    font-size: 20px;
+    opacity: .25;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+}
