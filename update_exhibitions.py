@@ -708,9 +708,131 @@ def merge_event(items, event):
 
 
 
+def track_multi_city(items, source, page, page_url):
+
+    key, title, country, url, categories = source
+
+    if page_url.rstrip("/") != url.rstrip("/"):
+        return 0, 0
+
+    configs = {
+        "abilities-expo": [
+            ("los-angeles", "洛杉磯", "Los Angeles"),
+            ("new-york", "紐約都會區", "New York Metro"),
+            ("chicago", "芝加哥", "Chicago"),
+            ("houston", "休士頓", "Houston"),
+            ("phoenix", "鳳凰城", "Phoenix"),
+            ("orlando", "奧蘭多", "Orlando")
+        ],
+        "medical-fair-india": [
+            ("new-delhi", "新德里", "New Delhi"),
+            ("mumbai", "孟買", "Mumbai")
+        ]
+    }
+
+    text = page.text
+    added = 0
+    confirmed = 0
+
+    for slug, city, city_en in configs.get(key, []):
+
+        candidates = set()
+
+        if key == "abilities-expo":
+
+            pattern = (
+                re.escape(city_en)
+                + r"\s*[,:\-]?\s*"
+                + r"([A-Za-z]{3,9}\.?\s+\d{1,2}"
+                + r"\s*[-–—]\s*"
+                + r"(?:[A-Za-z]{3,9}\.?\s+)?"
+                + r"\d{1,2},?\s+20\d{2})"
+            )
+
+        else:
+
+            pattern = (
+                r"(\d{1,2}\s*[-–—]\s*\d{1,2}"
+                + r"\s+[A-Za-z]{3,9}\.?\s+20\d{2})"
+                + r"(?:(?!20\d{2}).){0,100}?"
+                + re.escape(city_en)
+            )
+
+        for match in re.finditer(pattern, text, re.I):
+
+            for start, end in extract_dates(match.group(1)):
+
+                if end >= TODAY:
+                    candidates.add((start, end))
+
+        groups = {}
+
+        for start, end in candidates:
+            groups.setdefault(start[:4], set()).add(
+                (start, end)
+            )
+
+        for year, dates in groups.items():
+
+            if len(dates) != 1:
+                print(f"{city} {year} 展期衝突，暫不新增")
+                continue
+
+            start, end = next(iter(dates))
+
+            english_title = (
+                "Abilities Expo"
+                if key == "abilities-expo"
+                else "Medical Fair India"
+            )
+
+            event = {
+                "id": f"{key}-{slug}-{year}",
+                "titleZh": f"{year} {title}－{city}站",
+                "titleEn": f"{english_title} {city_en} {year}",
+                "country": country,
+                "city": city,
+                "venue": "",
+                "categories": categories,
+                "startDate": start,
+                "endDate": end,
+                "url": url,
+                "registrationUrl": "",
+                "description": "",
+                "sourceUrl": page_url,
+                "lastChecked": TODAY
+            }
+
+            old = next(
+                (item for item in items
+                 if item["id"] == event["id"]),
+                None
+            )
+
+            if old and (
+                old.get("startDate") != start
+                or old.get("endDate") != end
+            ):
+                print(f"{city} 日期不同，保留舊資料")
+                continue
+
+            added += merge_event(items, event)
+            confirmed += 1
+
+            print(f"多城市展覽：{city} {start} ~ {end}")
+
+    return added, confirmed
+
+
+
 def track_dates(items, source, page, page_url):
 
     key, title, country, url, categories = source
+
+    if key in ("abilities-expo", "medical-fair-india"):
+        return track_multi_city(
+            items, source, page, page_url
+        )
 
     trusted_pages = {
         "https://dmea.de/en/trade-fair/plan-your-visit/opening-hours": "DMEA",
