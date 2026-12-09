@@ -1,0 +1,85 @@
+
+{
+  "lastUpdated": "2026-12-09T00:00:00+08:00",
+  "updateStatus": "初始官方資料已建立，自動更新尚未啟用",
+  "exhibitions": [
+    {
+      "id": "atlife-2027",
+      "titleZh": "2027 臺灣輔具暨長期照護大展",
+      "titleEn": "ATLife 2027",
+      "country": "台灣",
+      "city": "台北",
+      "venue": "台北南港展覽館一館",
+      "categories": [
+        "輔具",
+        "長照",
+        "智慧醫療"
+      ],
+      "startDate": "2027-05-13",
+      "endDate": "2027-05-16",
+      "url": "https://www.chanchao.com.tw/ATLife/",
+      "registrationUrl": "https://www.chanchao.com.tw/ATLife/visitor.asp",
+      "description": "展示生活輔具、長期照護服務、智慧照護科技及高齡生活相關產品。",
+      "sourceUrl": "https://www.chanchao.com.tw/ATLife/",
+      "lastChecked": "2026-12-09"
+    },
+    {
+      "id": "medical-taiwan-2027",
+      "titleZh": "2027 台灣國際醫療暨健康照護展",
+      "titleEn": "Medical Taiwan 2027",
+      "country": "台灣",
+      "city": "台北",
+      "venue": "台北南港展覽館一館",
+      "categories": [
+        "輔具",
+        "長照",
+        "智慧醫療"
+      ],
+      "startDate": "2027-07-08",
+      "endDate": "2027-07-10",
+      "url": "https://www.medicaltaiwan.com.tw/zh-tw/index.html",
+      "registrationUrl": "",
+      "description": "聚焦創新醫療器材、AI智慧醫療、復健科技、智慧長照及全齡健康照護。",
+      "sourceUrl": "https://www.medicaltaiwan.com.tw/zh-tw/menu/089055A5365EB33CD0636733C6861689/info.html",
+      "lastChecked": "2026-12-09"
+    },
+    {
+      "id": "hcr-2027",
+      "titleZh": "2027 日本國際福祉機器展",
+      "titleEn": "International Home Care and Rehabilitation Exhibition",
+      "country": "日本",
+      "city": "東京",
+      "venue": "Tokyo Big Sight 東展示棟",
+      "categories": [
+        "輔具",
+        "長照"
+      ],
+      "startDate": "2027-10-13",
+      "endDate": "2027-10-15",
+      "url": "https://hcr.or.jp/en/",
+      "registrationUrl": "",
+      "description": "介紹福祉機器、行動輔具、居家照護及復健相關設備。",
+      "sourceUrl": "https://hcr.or.jp/en/information/77",
+      "lastChecked": "2026-12-09"
+    },
+    {
+      "id": "dmea-2027",
+      "titleZh": "2027 德國數位醫療展",
+      "titleEn": "DMEA 2027",
+      "country": "德國",
+      "city": "慕尼黑",
+      "venue": "Messe München",
+      "categories": [
+        "遠距醫療",
+        "智慧醫療"
+      ],
+      "startDate": "2027-04-13",
+      "endDate": "2027-04-15",
+      "url": "https://dmea.de/en/",
+      "registrationUrl": "https://dmea.de/en/trade-fair/tickets/",
+      "description": "聚焦數位健康、遠距醫療、人工智慧、電子病歷及醫療資訊科技。",
+      "sourceUrl": "https://dmea.de/en/facts/",
+      "lastChecked": "2026-12-09"
+    }
+  ]
+}
