@@ -1,542 +1,876 @@
 
-# Silver Expo 銀髮展覽通
-# 官方展覽資訊自動更新
+# Silver Expo 2.0
+# 銀髮展覽資訊自動蒐集系統
 
 import json
 import re
-import copy
 import time
+import hashlib
 import unicodedata
 
 from pathlib import Path
 from datetime import datetime, date
 from zoneinfo import ZoneInfo
 from urllib.request import Request, urlopen
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urljoin
 from urllib.robotparser import RobotFileParser
+from urllib.error import HTTPError
 from html.parser import HTMLParser
 
 BASE = Path(__file__).resolve().parent
 DATA_FILE = BASE / "exhibitions.json"
 
-TZ = ZoneInfo("Asia/Taipei")
-NOW = datetime.now(TZ)
+NOW = datetime.now(ZoneInfo("Asia/Taipei"))
 TODAY = NOW.date().isoformat()
 
-AGENT = "SilverExpoStudentProject/1.0"
+AGENT = "SilverExpoStudentProject/2.0"
 
-# 官方資料來源
+# ==========================
+# 官方展覽來源
+# ==========================
 
-SOURCES = {
-    "atlife": "https://www.chanchao.com.tw/ATLife/",
-    "medical-taiwan": "https://www.medicaltaiwan.com.tw/zh-tw/index.html",
-    "hcr": "https://hcr.or.jp/en/",
-    "dmea": "https://dmea.de/en/trade-fair/plan-your-visit/opening-hours/"
+SOURCES = [
+    ("atlife", "臺灣輔具暨長期照護大展",
+     "台灣", "https://www.chanchao.com.tw/ATLife/",
+     ["輔具", "長照"]),
+
+    ("medical-taiwan", "台灣國際醫療暨健康照護展",
+     "台灣", "https://www.medicaltaiwan.com.tw/",
+     ["輔具", "智慧醫療"]),
+
+    ("hcr", "日本國際福祉機器展",
+     "日本", "https://hcr.or.jp/en/information/77",
+     ["輔具", "長照"]),
+
+    ("dmea", "德國數位醫療展",
+     "德國",
+     "https://dmea.de/en/trade-fair/plan-your-visit/opening-hours/",
+     ["遠距醫療", "智慧醫療"]),
+
+    ("rehacare", "德國復健照護展",
+     "德國", "https://www.rehacare.com/",
+     ["輔具", "長照"]),
+
+    ("medica", "德國國際醫療展",
+     "德國", "https://www.medica-tradefair.com/",
+     ["智慧醫療", "輔具"]),
+
+    ("himss", "HIMSS 全球醫療資訊展",
+     "美國", "https://www.himssconference.com/",
+     ["智慧醫療", "遠距醫療"]),
+
+    ("whx-dubai", "杜拜世界醫療展",
+     "阿拉伯聯合大公國",
+     "https://www.worldhealthexpo.com/",
+     ["智慧醫療"]),
+
+    ("care-show", "英國照護展",
+     "英國", "https://www.careshow.co.uk/",
+     ["長照", "輔具"]),
+
+    ("health-plus-care", "英國健康照護展",
+     "英國", "https://www.healthpluscare.co.uk/",
+     ["長照", "智慧醫療"]),
+
+    ("abilities-expo", "美國輔具展",
+     "美國", "https://www.abilities.com/",
+     ["輔具"]),
+
+    ("reha-homecare", "韓國復健居家照護展",
+     "韓國", "https://www.rehahomecare.com/",
+     ["輔具", "長照"]),
+
+    ("kimes", "韓國國際醫療器材展",
+     "韓國", "https://www.kimes.kr/",
+     ["輔具", "智慧醫療"]),
+
+    ("medical-fair-asia", "亞洲國際醫療展",
+     "新加坡", "https://www.medicalfair-asia.com/",
+     ["輔具", "智慧醫療"]),
+
+    ("medical-fair-thailand", "泰國國際醫療展",
+     "泰國", "https://www.medicalfair-thailand.com/",
+     ["輔具", "智慧醫療"]),
+
+    ("medical-fair-india", "印度國際醫療展",
+     "印度", "https://www.medicalfair-india.com/",
+     ["智慧醫療", "輔具"]),
+
+    ("expomed", "土耳其國際醫療展",
+     "土耳其", "https://www.expomedistanbul.com/",
+     ["輔具", "智慧醫療"]),
+
+    ("santexpo", "法國健康醫療展",
+     "法國", "https://www.santexpo.com/",
+     ["智慧醫療", "長照"]),
+
+    ("healthcare-week", "澳洲醫療照護展",
+     "澳洲", "https://www.austhealthweek.com.au/",
+     ["智慧醫療", "長照"]),
+
+    ("eldercare", "日本高齡照護展",
+     "日本", "https://www.caretex.jp/",
+     ["長照", "輔具"]),
+
+    ("healthcare-expo-taiwan", "台灣醫療科技展",
+     "台灣", "https://expo.taiwan-healthcare.org/",
+     ["智慧醫療", "遠距醫療"])
+]
+
+KEYWORDS = {
+    "輔具": [
+        "輔具", "復健", "福祉機器",
+        "assistive", "rehabilitation",
+        "wheelchair", "mobility aid"
+    ],
+    "長照": [
+        "長照", "高齡", "介護", "老人照護",
+        "eldercare", "elderly care",
+        "long-term care", "senior care"
+    ],
+    "遠距醫療": [
+        "遠距醫療", "遠隔医療",
+        "telemedicine", "telehealth",
+        "remote patient monitoring"
+    ],
+    "智慧醫療": [
+        "智慧醫療", "數位醫療", "医療dx",
+        "digital health", "smart healthcare",
+        "health informatics", "healthtech"
+    ]
 }
 
+ROBOTS = {}
+MAX_PAGES = 3
 
-# HTML 轉換為純文字
+# ==========================
+# 網頁解析
+# ==========================
 
-class TextParser(HTMLParser):
+class PageParser(HTMLParser):
 
     def __init__(self):
         super().__init__()
         self.parts = []
-        self.skip = 0
+        self.links = []
+        self.structured = []
+        self.skip = False
+        self.in_json = False
+        self.buffer = ""
+        self.link = None
+        self.link_text = []
 
     def handle_starttag(self, tag, attrs):
-        if tag in ("script", "style"):
-            self.skip += 1
+        attrs = dict(attrs)
+
+        if tag == "script":
+            self.skip = True
+
+            if attrs.get("type") == "application/ld+json":
+                self.in_json = True
+                self.buffer = ""
+
+        elif tag == "style":
+            self.skip = True
+
+        elif tag == "a":
+            self.link = attrs.get("href")
+            self.link_text = []
 
     def handle_endtag(self, tag):
-        if tag in ("script", "style"):
-            self.skip = max(0, self.skip - 1)
+
+        if tag == "script":
+
+            if self.in_json:
+                try:
+                    self.structured.append(
+                        json.loads(self.buffer)
+                    )
+                except (ValueError, TypeError):
+                    pass
+
+            self.in_json = False
+            self.skip = False
+
+        elif tag == "style":
+            self.skip = False
+
+        elif tag == "a":
+
+            if self.link:
+                self.links.append((
+                    self.link,
+                    " ".join(self.link_text)
+                ))
+
+            self.link = None
+            self.link_text = []
 
     def handle_data(self, data):
-        if not self.skip:
+
+        if self.in_json:
+            self.buffer += data
+
+        elif not self.skip:
             self.parts.append(data.strip())
 
-    def get_text(self):
-        return " ".join(self.parts)
+            if self.link:
+                self.link_text.append(data.strip())
+
+    @property
+    def text(self):
+        return normalize(" ".join(self.parts))
 
 
-# 讀取官方網站
+def normalize(text):
+    text = unicodedata.normalize("NFKC", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+# ==========================
+# 安全讀取官方網站
+# ==========================
+
+def robots_for(url):
+
+    parsed = urlsplit(url)
+    origin = f"{parsed.scheme}://{parsed.netloc}"
+
+    if origin in ROBOTS:
+        return ROBOTS[origin]
+
+    parser = RobotFileParser()
+    robots_url = origin + "/robots.txt"
+
+    try:
+        request = Request(
+            robots_url,
+            headers={"User-Agent": AGENT}
+        )
+
+        with urlopen(request, timeout=10) as response:
+            content = response.read(500000)
+            parser.parse(
+                content.decode(
+                    "utf-8", errors="replace"
+                ).splitlines()
+            )
+
+    except HTTPError as error:
+
+        if error.code == 404:
+            parser.parse(["User-agent: *", "Disallow:"])
+        else:
+            raise RuntimeError("無法確認擷取權限")
+
+    ROBOTS[origin] = parser
+
+    return parser
+
 
 def fetch_page(url):
 
-    parsed = urlsplit(url)
+    if urlsplit(url).scheme not in ("http", "https"):
+        raise RuntimeError("不支援的網址")
 
-    robots_url = (
-        f"{parsed.scheme}://"
-        f"{parsed.netloc}/robots.txt"
-    )
-
-    robots = RobotFileParser()
-    robots.set_url(robots_url)
-    robots.read()
+    robots = robots_for(url)
 
     if not robots.can_fetch(AGENT, url):
-        raise RuntimeError("網站不允許自動擷取")
+        raise RuntimeError("官網不允許自動擷取")
 
     delay = robots.crawl_delay(AGENT) or 2
+
+    if delay > 30:
+        raise RuntimeError("網站要求較長擷取間隔")
+
     time.sleep(max(2, delay))
 
     request = Request(
         url,
         headers={
             "User-Agent": AGENT,
-            "Accept-Language": "zh-TW,en;q=0.9"
+            "Accept-Language": "zh-TW,en,ja"
         }
     )
 
-    with urlopen(request, timeout=30) as response:
+    with urlopen(request, timeout=15) as response:
+
+        final_url = response.geturl()
+
+        if not robots_for(final_url).can_fetch(
+            AGENT, final_url
+        ):
+            raise RuntimeError("轉址頁面不允許擷取")
 
         charset = (
             response.headers.get_content_charset()
             or "utf-8"
         )
 
-        html = response.read().decode(
-            charset,
-            errors="replace"
+        html = response.read(3000000).decode(
+            charset, errors="replace"
         )
 
-    parser = TextParser()
+    parser = PageParser()
     parser.feed(html)
 
-    text = parser.get_text()
-
-    text = unicodedata.normalize("NFKC", text)
-
-    text = re.sub(r"\s+", " ", text)
-
-    return text
+    return parser, final_url
 
 
-# 驗證日期
+# ==========================
+# 日期辨識
+# ==========================
 
-def make_date(year, month, day):
+MONTHS = {
+    "january": 1, "february": 2,
+    "march": 3, "april": 4,
+    "may": 5, "june": 6,
+    "july": 7, "august": 8,
+    "september": 9, "october": 10,
+    "november": 11, "december": 12
+}
+
+MONTHS.update({
+    key[:3]: value
+    for key, value in list(MONTHS.items())
+})
+
+MONTHS.update({
+    "januar": 1, "februar": 2,
+    "märz": 3, "mai": 5,
+    "juni": 6, "juli": 7,
+    "oktober": 10, "dezember": 12
+})
+
+
+def make_date(y, m, d):
 
     try:
         return date(
-            int(year),
-            int(month),
-            int(day)
+            int(y), int(m), int(d)
         ).isoformat()
+    except (ValueError, TypeError):
+        return ""
+
+
+def valid_range(start, end):
+
+    try:
+        a = date.fromisoformat(start)
+        b = date.fromisoformat(end)
+
+        return (
+            NOW.year <= a.year <= NOW.year + 3
+            and 0 <= (b - a).days <= 14
+        )
 
     except (ValueError, TypeError):
-        return None
+        return False
 
-
-# 擷取官方日期
 
 def extract_dates(text):
 
+    text = normalize(text)
+    text = re.sub(
+        r"\((?:Mon|Tue|Wed|Thu|Fri|Sat|Sun|[月火水木金土日一二三四五六])[^)]*\)",
+        "", text, flags=re.I
+    )
+
     results = set()
-
-    months = {
-        "january": 1,
-        "february": 2,
-        "march": 3,
-        "april": 4,
-        "may": 5,
-        "june": 6,
-        "july": 7,
-        "august": 8,
-        "september": 9,
-        "october": 10,
-        "november": 11,
-        "december": 12
-    }
-
-    sep = r"(?:-|–|—|~|～|至|to)"
+    sep = r"(?:-|–|—|~|至|到|to|bis)"
 
     def add(y, m1, d1, m2, d2):
 
         start = make_date(y, m1, d1)
         end = make_date(y, m2, d2)
 
-        if not start or not end:
-            return
-
-        days = (
-            date.fromisoformat(end)
-            - date.fromisoformat(start)
-        ).days
-
-        if 0 <= days <= 14:
+        if valid_range(start, end):
             results.add((start, end))
 
-    # 中文及數字日期
-    # 2027/5/13-5/16
-    # 2027年5月13日至5月16日
+    # 中文、日文及數字日期
 
     pattern = (
         r"(20\d{2})\s*[年./-]\s*"
         r"(\d{1,2})\s*[月./-]\s*"
         r"(\d{1,2})\s*日?\s*"
         + sep +
-        r"\s*(\d{1,2})\s*[月./-]\s*"
+        r"\s*(?:(20\d{2})\s*[年./-]\s*)?"
+        r"(?:(\d{1,2})\s*[月./-]\s*)?"
         r"(\d{1,2})\s*日?"
+        r"(?![\d./])"
     )
 
     for match in re.finditer(pattern, text):
-        add(*match.groups())
+        y, m1, d1, y2, m2, d2 = match.groups()
 
-    # 同月份中文日期
-    # 2027年5月13日至16日
+        if not y2 or y == y2:
+            add(y, m1, d1, m2 or m1, d2)
 
-    pattern = (
-        r"(20\d{2})\s*年\s*"
-        r"(\d{1,2})\s*月\s*"
-        r"(\d{1,2})\s*日?\s*"
-        + sep +
-        r"\s*(\d{1,2})\s*日"
+    # 英文及德文月份
+
+    mp = "|".join(
+        sorted(MONTHS, key=len, reverse=True)
     )
 
-    for match in re.finditer(pattern, text):
-        y, m, d1, d2 = match.groups()
-        add(y, m, d1, m, d2)
-
-    # 英文日期
-    # April 13–15, 2027
-
-    month_pattern = "|".join(months)
-
     pattern = (
-        rf"({month_pattern})\s+"
-        r"(\d{1,2})\s*"
-        + sep +
-        r"\s*(\d{1,2})"
-        r",?\s+(20\d{2})"
-    )
-
-    for match in re.finditer(
-        pattern, text, re.I
-    ):
-        month, d1, d2, y = match.groups()
-        m = months[month.lower()]
-        add(y, m, d1, m, d2)
-
-    # 英文日期
-    # April 13 to 15, 2027
-    # May 9 to 11, 2028
-    # 已包含於上述規則
-
-    # 英文日期
-    # 13–15 April 2027
-
-    pattern = (
-        r"(\d{1,2})\s*"
-        + sep +
-        rf"\s*(\d{{1,2}})\s+"
-        rf"({month_pattern})\s+"
-        r"(20\d{2})"
-    )
-
-    for match in re.finditer(
-        pattern, text, re.I
-    ):
-        d1, d2, month, y = match.groups()
-        m = months[month.lower()]
-        add(y, m, d1, m, d2)
-
-    # 英文日期
-    # October 13 to October 15, 2027
-
-    pattern = (
-        rf"({month_pattern})\s+"
-        r"(\d{1,2})\s*"
-        + sep +
-        rf"\s*({month_pattern})\s+"
+        rf"\b({mp})\.?\s+"
+        r"(\d{1,2})\s*" + sep +
+        rf"\s*(?:({mp})\.?\s+)?"
         r"(\d{1,2}),?\s+(20\d{2})"
     )
 
-    for match in re.finditer(
-        pattern, text, re.I
-    ):
+    for match in re.finditer(pattern, text, re.I):
         m1, d1, m2, d2, y = match.groups()
 
         add(
-            y,
-            months[m1.lower()],
-            d1,
-            months[m2.lower()],
-            d2
+            y, MONTHS[m1.lower()], d1,
+            MONTHS[(m2 or m1).lower()], d2
         )
 
-    # ===== 2.0 多語言日期辨識 =====
-
-    # 中文、日文完整日期
-    # 2027年10月13日～2027年10月15日
-
     pattern = (
-        r"(20\d{2})\s*年\s*"
-        r"(\d{1,2})\s*月\s*"
-        r"(\d{1,2})\s*日"
-        r"\s*(?:\([^)]*\))?\s*"
-        + sep +
-        r"\s*(20\d{2})\s*年\s*"
-        r"(\d{1,2})\s*月\s*"
-        r"(\d{1,2})\s*日"
-    )
-
-    for match in re.finditer(pattern, text):
-        y1, m1, d1, y2, m2, d2 = match.groups()
-
-        if y1 == y2:
-            add(y1, m1, d1, m2, d2)
-
-    # 數字日期含完整年份
-    # 2027/05/13 - 2027/05/16
-
-    pattern = (
-        r"(20\d{2})[./-]"
-        r"(\d{1,2})[./-]"
-        r"(\d{1,2})\s*"
-        + sep +
-        r"\s*(20\d{2})[./-]"
-        r"(\d{1,2})[./-]"
-        r"(\d{1,2})"
-    )
-
-    for match in re.finditer(pattern, text):
-        y1, m1, d1, y2, m2, d2 = match.groups()
-
-        if y1 == y2:
-            add(y1, m1, d1, m2, d2)
-
-    # 日文日期含星期
-    # 2027年10月13日(水)～15日(金)
-
-    pattern = (
-        r"(20\d{2})\s*年\s*"
-        r"(\d{1,2})\s*月\s*"
-        r"(\d{1,2})\s*日?"
-        r"\s*(?:\([^)]*\))?\s*"
-        + sep +
-        r"\s*(?:(\d{1,2})\s*月\s*)?"
-        r"(\d{1,2})\s*日"
-    )
-
-    for match in re.finditer(pattern, text):
-        y, m1, d1, m2, d2 = match.groups()
-        add(y, m1, d1, m2 or m1, d2)
-
-    # 英文月份縮寫
-
-    short_months = {
-        name[:3]: number
-        for name, number in months.items()
-    }
-
-    short_pattern = "|".join(short_months)
-
-    pattern = (
-        rf"({short_pattern})\.?\s+"
-        r"(\d{1,2})\s*"
-        + sep +
-        r"\s*(\d{1,2}),?\s+"
-        r"(20\d{2})"
+        r"(\d{1,2})\.?\s*" + sep +
+        rf"\s*(\d{{1,2}})\.?\s+"
+        rf"({mp})\.?\s+(20\d{{2}})"
     )
 
     for match in re.finditer(pattern, text, re.I):
-        month, d1, d2, y = match.groups()
-        m = short_months[month.lower()]
-        add(y, m, d1, m, d2)
-
-    # 德文日期格式
-
-    german_months = {
-        "Januar": 1,
-        "Februar": 2,
-        "März": 3,
-        "April": 4,
-        "Mai": 5,
-        "Juni": 6,
-        "Juli": 7,
-        "August": 8,
-        "September": 9,
-        "Oktober": 10,
-        "November": 11,
-        "Dezember": 12
-    }
-
-    german_pattern = "|".join(german_months)
-
-    pattern = (
-        r"(\d{1,2})\.?\s*"
-        r"(?:-|–|—|bis)\s*"
-        r"(\d{1,2})\.?\s+"
-        rf"({german_pattern})\s+"
-        r"(20\d{2})"
-    )
-
-    for match in re.finditer(pattern, text):
-        d1, d2, month, y = match.groups()
-        m = german_months[month]
-        add(y, m, d1, m, d2)
-
+        d1, d2, m, y = match.groups()
+        add(y, MONTHS[m.lower()], d1,
+            MONTHS[m.lower()], d2)
 
     return sorted(results)
 
 
-# 更新展覽資料
+# ==========================
+# 自動辨識展覽分類
+# ==========================
+
+def classify(text):
+
+    text = text.lower()
+
+    return [
+        category
+        for category, words in KEYWORDS.items()
+        if any(word.lower() in text for word in words)
+    ]
+
+
+# ==========================
+# JSON-LD 結構化資料
+# ==========================
+
+def walk_json(value):
+
+    if isinstance(value, dict):
+
+        yield value
+
+        for child in value.values():
+            yield from walk_json(child)
+
+    elif isinstance(value, list):
+
+        for child in value:
+            yield from walk_json(child)
+
+
+def structured_events(page, source, page_url):
+
+    key, title, country, url, defaults = source
+
+    for document in page.structured:
+
+        for obj in walk_json(document):
+
+            types = obj.get("@type", [])
+
+            if isinstance(types, str):
+                types = [types]
+
+            if not any(
+                str(t).split("/")[-1].endswith("Event")
+                for t in types
+            ):
+                continue
+
+            name = obj.get("name", "")
+            description = obj.get("description", "")
+
+            if not isinstance(name, str) or not name:
+                continue
+
+            if not isinstance(description, str):
+                description = ""
+
+            context = (name + " " + description).lower()
+
+            exhibition_words = [
+                "expo", "exhibition", "trade fair",
+                "trade show", "exhibitor",
+                "展覽", "展示会", "博覧会",
+                "messe", "salon"
+            ]
+
+            if not any(
+                word in context
+                for word in exhibition_words
+            ):
+                continue
+
+            categories = classify(context)
+
+            if not categories:
+                continue
+
+            if "EventCancelled" in str(
+                obj.get("eventStatus", "")
+            ):
+                continue
+
+            start = str(obj.get("startDate", ""))[:10]
+            end = str(obj.get("endDate", ""))[:10]
+
+            if not valid_range(start, end):
+                continue
+
+            if end < TODAY:
+                continue
+
+            city = ""
+            venue = ""
+
+            location = obj.get("location", {})
+
+            if isinstance(location, dict):
+
+                venue = location.get("name", "")
+                address = location.get("address", {})
+
+                if isinstance(address, dict):
+                    city = address.get(
+                        "addressLocality", ""
+                    )
+
+            official = obj.get("url", page_url)
+
+            if not isinstance(official, str):
+                official = page_url
+
+            official = urljoin(page_url, official)
+
+            if urlsplit(official).scheme != "https":
+                official = page_url
+
+            registration = ""
+            offers = obj.get("offers", {})
+
+            if isinstance(offers, list):
+                offers = offers[0] if offers else {}
+
+            if isinstance(offers, dict):
+                candidate = offers.get("url", "")
+
+                if isinstance(candidate, str) and candidate:
+                    candidate = urljoin(page_url, candidate)
+
+                    if urlsplit(candidate).scheme == "https":
+                        registration = candidate
+
+            identity = normalize(name).lower()
+            identity = re.sub(r"20\d{2}", "", identity)
+
+            digest = hashlib.sha256(
+                identity.encode("utf-8")
+            ).hexdigest()[:12]
+
+            yield {
+                "id": f"{key}-{digest}-{start[:4]}",
+                "titleZh": name,
+                "titleEn": "",
+                "country": country,
+                "city": str(city or ""),
+                "venue": str(venue or ""),
+                "categories": categories,
+                "startDate": start,
+                "endDate": end,
+                "url": official,
+                "registrationUrl": registration,
+                "description": "",
+                "sourceUrl": page_url,
+                "lastChecked": TODAY
+            }
+
+
+# ==========================
+# 尋找官網相關頁面
+# ==========================
+
+def discover_links(page, page_url):
+
+    host = urlsplit(page_url).netloc
+    found = []
+
+    words = [
+        "opening hours", "show dates",
+        "event calendar", "exhibition",
+        "event schedule", "開催概要",
+        "開催日程", "展覽日期", "展覽資訊"
+    ]
+
+    for href, label in page.links:
+
+        target = urljoin(page_url, href)
+        parsed = urlsplit(target)
+
+        if parsed.scheme != "https":
+            continue
+
+        if parsed.netloc != host:
+            continue
+
+        if parsed.fragment or parsed.query:
+            continue
+
+        if target == page_url:
+            continue
+
+        if re.search(
+            r"\.(pdf|jpg|png|zip|docx)$",
+            parsed.path, re.I
+        ):
+            continue
+
+        if any(
+            word in label.lower()
+            for word in words
+        ):
+            if target not in found:
+                found.append(target)
+
+    return found[:MAX_PAGES - 1]
+
+
+# ==========================
+# 避免重複資料
+# ==========================
+
+def name_key(item):
+
+    name = item.get("titleEn") or item.get("titleZh", "")
+    name = normalize(name).lower()
+    name = re.sub(r"20\d{2}", "", name)
+
+    return re.sub(r"[\W_]+", "", name)
+
+
+def merge_event(items, event):
+
+    for old in items:
+
+        same_id = old["id"] == event["id"]
+
+        same_event = (
+            name_key(old) == name_key(event)
+            and old.get("country") == event.get("country")
+            and old.get("startDate") == event.get("startDate")
+            and old.get("endDate") == event.get("endDate")
+        )
+
+        if same_id or same_event:
+
+            # 日期有衝突時不直接覆蓋
+
+            if (
+                old.get("startDate") != event["startDate"]
+                or old.get("endDate") != event["endDate"]
+            ):
+                print("日期有衝突，保留原始資料")
+                return 0
+
+            for field in (
+                "city", "venue", "registrationUrl"
+            ):
+                if not old.get(field) and event.get(field):
+                    old[field] = event[field]
+
+            old["lastChecked"] = TODAY
+
+            return 0
+
+    items.append(event)
+    return 1
+
+
+# ==========================
+# 固定展覽展期追蹤
+# ==========================
+
+def track_dates(items, source, page, page_url):
+
+    key, title, country, url, categories = source
+
+    dates = extract_dates(page.text)
+    groups = {}
+
+    for start, end in dates:
+
+        if end >= TODAY:
+            groups.setdefault(
+                start[:4], set()
+            ).add((start, end))
+
+    added = 0
+    confirmed = 0
+
+    for year, candidates in groups.items():
+
+        if len(candidates) != 1:
+            continue
+
+        start, end = next(iter(candidates))
+        event_id = f"{key}-{year}"
+
+        old = next(
+            (item for item in items
+             if item["id"] == event_id),
+            None
+        )
+
+        if old:
+
+            if (
+                old.get("startDate") == start
+                and old.get("endDate") == end
+            ):
+                old["lastChecked"] = TODAY
+                confirmed += 1
+
+            else:
+                print(
+                    f"{event_id} 日期不同，"
+                    "暫不覆蓋既有資料"
+                )
+
+            continue
+
+        # 純文字日期只有在已驗證的
+        # DMEA 官方展期頁面才自動新增
+
+        if key != "dmea":
+            continue
+
+        event = {
+            "id": event_id,
+            "titleZh": f"{year} {title}",
+            "titleEn": f"DMEA {year}",
+            "country": country,
+            "city": "",
+            "venue": "",
+            "categories": categories,
+            "startDate": start,
+            "endDate": end,
+            "url": "https://dmea.de/en/",
+            "registrationUrl": "",
+            "description": "",
+            "sourceUrl": page_url,
+            "lastChecked": TODAY
+        }
+
+        added += merge_event(items, event)
+        confirmed += 1
+
+    return added, confirmed
+
+
+# ==========================
+# 每日自動更新
+# ==========================
 
 def main():
 
-    with DATA_FILE.open(
-        "r", encoding="utf-8"
-    ) as file:
-        data = json.load(file)
+    data = json.loads(
+        DATA_FILE.read_text(encoding="utf-8")
+    )
 
-    exhibitions = data["exhibitions"]
+    items = data["exhibitions"]
 
+    added = 0
     success = 0
     failed = 0
-    added = 0
-    changed = 0
+    reports = []
 
-    for key, url in SOURCES.items():
+    for source in SOURCES:
 
-        print(f"正在檢查：{key}")
+        key, title, country, url, categories = source
+
+        print(f"\n正在檢查：{title}")
+
+        source_added = 0
+        matched = 0
 
         try:
 
-            text = fetch_page(url)
-            dates = extract_dates(text)
+            page, final_url = fetch_page(url)
 
-            # 只處理合理的近期展覽年份
+            pages = [(page, final_url)]
 
-            dates = [
-                (start, end)
-                for start, end in dates
-                if NOW.year <= int(start[:4])
-                <= NOW.year + 2
-            ]
+            for link in discover_links(page, final_url):
 
-            if not dates:
-                raise RuntimeError(
-                    "未辨識到完整展期"
-                )
+                try:
+                    pages.append(fetch_page(link))
 
-            # 同一年出現不同日期時，
-            # 避免將報名日期誤當成展期
+                except Exception as error:
+                    print(f"子頁面略過：{error}")
 
-            by_year = {}
+            for current, current_url in pages:
 
-            for start, end in dates:
+                for event in structured_events(
+                    current, source, current_url
+                ):
+                    source_added += merge_event(
+                        items, event
+                    )
+                    matched += 1
 
-                year = start[:4]
-
-                by_year.setdefault(
-                    year, set()
-                ).add((start, end))
-
-            templates = [
-                item for item in exhibitions
-                if item["id"].startswith(key + "-")
-            ]
-
-            if not templates:
-                raise RuntimeError("找不到基礎資料")
-
-            template = max(
-                templates,
-                key=lambda item: item["id"]
+            count, confirmed = track_dates(
+                items, source, page, final_url
             )
 
-            processed = 0
+            source_added += count
+            matched += confirmed
+            added += source_added
 
-            for year, candidates in by_year.items():
-
-                if len(candidates) != 1:
-                    print(
-                        f"{key} {year} 日期有歧義，"
-                        "保留原始資料"
-                    )
-                    continue
-
-                start, end = next(iter(candidates))
-
-                event_id = f"{key}-{year}"
-
-                existing = next(
-                    (
-                        item for item in exhibitions
-                        if item["id"] == event_id
-                    ),
-                    None
+            if matched:
+                success += 1
+                status = "success"
+                message = (
+                    f"辨識 {matched} 筆，"
+                    f"新增 {source_added} 筆"
                 )
-
-                if existing:
-
-                    if (
-                        existing.get("startDate") != start
-                        or existing.get("endDate") != end
-                    ):
-
-                        existing["startDate"] = start
-                        existing["endDate"] = end
-
-                        changed += 1
-
-                    existing["lastChecked"] = TODAY
-                    existing["sourceUrl"] = url
-
-                else:
-
-                    if end < TODAY:
-                        continue
-
-                    item = copy.deepcopy(template)
-
-                    item["id"] = event_id
-
-                    for field in ("titleZh", "titleEn"):
-                        item[field] = re.sub(
-                            r"20\d{2}",
-                            year,
-                            item.get(field, "")
-                        )
-
-                    item["startDate"] = start
-                    item["endDate"] = end
-                    item["lastChecked"] = TODAY
-                    item["sourceUrl"] = url
-
-                    # 新年度報名與場地不沿用舊資料
-
-                    item["registrationUrl"] = ""
-                    item["venue"] = ""
-                    item["city"] = ""
-
-                    exhibitions.append(item)
-
-                    added += 1
-
-                processed += 1
-
-            if processed == 0:
-                raise RuntimeError(
-                    "沒有可安全更新的展期"
-                )
-
-            success += 1
+            else:
+                failed += 1
+                status = "unconfirmed"
+                message = "未取得可確認的展期資料"
 
         except Exception as error:
 
             failed += 1
+            status = "failed"
+            message = str(error)
 
-            print(
-                f"檢查失敗：{key}：{error}"
-            )
+        reports.append({
+            "source": key,
+            "name": title,
+            "status": status,
+            "message": message
+        })
 
-    # 避免重複展覽
+        print(message)
 
     unique = {
         item["id"]: item
-        for item in exhibitions
+        for item in items
     }
 
     data["exhibitions"] = sorted(
@@ -547,17 +881,17 @@ def main():
 
     data["lastAttempted"] = NOW.isoformat()
 
-    if success > 0:
+    if success:
         data["lastUpdated"] = NOW.isoformat()
 
-    data["updateStatus"] = (
-        f"本次成功檢查 {success} 個來源，"
-        f"未能更新 {failed} 個來源，"
-        f"新增 {added} 筆，"
-        f"修改 {changed} 筆展期。"
-    )
+    data["sourceReports"] = reports
 
-    # 安全儲存資料
+    data["updateStatus"] = (
+        f"共檢查 {len(SOURCES)} 個來源，"
+        f"成功 {success} 個，"
+        f"未確認或失敗 {failed} 個，"
+        f"新增 {added} 筆展覽。"
+    )
 
     temp = DATA_FILE.with_suffix(".tmp")
 
@@ -572,10 +906,7 @@ def main():
 
     temp.replace(DATA_FILE)
 
-    print(data["updateStatus"])
-
-    if success == 0:
-        print("所有來源均未成功，請檢查執行紀錄")
+    print("\n" + data["updateStatus"])
 
 
 if __name__ == "__main__":
