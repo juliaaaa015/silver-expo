@@ -265,6 +265,119 @@ def extract_dates(text):
             d2
         )
 
+    # ===== 2.0 多語言日期辨識 =====
+
+    # 中文、日文完整日期
+    # 2027年10月13日～2027年10月15日
+
+    pattern = (
+        r"(20\d{2})\s*年\s*"
+        r"(\d{1,2})\s*月\s*"
+        r"(\d{1,2})\s*日"
+        r"\s*(?:\([^)]*\))?\s*"
+        + sep +
+        r"\s*(20\d{2})\s*年\s*"
+        r"(\d{1,2})\s*月\s*"
+        r"(\d{1,2})\s*日"
+    )
+
+    for match in re.finditer(pattern, text):
+        y1, m1, d1, y2, m2, d2 = match.groups()
+
+        if y1 == y2:
+            add(y1, m1, d1, m2, d2)
+
+    # 數字日期含完整年份
+    # 2027/05/13 - 2027/05/16
+
+    pattern = (
+        r"(20\d{2})[./-]"
+        r"(\d{1,2})[./-]"
+        r"(\d{1,2})\s*"
+        + sep +
+        r"\s*(20\d{2})[./-]"
+        r"(\d{1,2})[./-]"
+        r"(\d{1,2})"
+    )
+
+    for match in re.finditer(pattern, text):
+        y1, m1, d1, y2, m2, d2 = match.groups()
+
+        if y1 == y2:
+            add(y1, m1, d1, m2, d2)
+
+    # 日文日期含星期
+    # 2027年10月13日(水)～15日(金)
+
+    pattern = (
+        r"(20\d{2})\s*年\s*"
+        r"(\d{1,2})\s*月\s*"
+        r"(\d{1,2})\s*日?"
+        r"\s*(?:\([^)]*\))?\s*"
+        + sep +
+        r"\s*(?:(\d{1,2})\s*月\s*)?"
+        r"(\d{1,2})\s*日"
+    )
+
+    for match in re.finditer(pattern, text):
+        y, m1, d1, m2, d2 = match.groups()
+        add(y, m1, d1, m2 or m1, d2)
+
+    # 英文月份縮寫
+
+    short_months = {
+        name[:3]: number
+        for name, number in months.items()
+    }
+
+    short_pattern = "|".join(short_months)
+
+    pattern = (
+        rf"({short_pattern})\.?\s+"
+        r"(\d{1,2})\s*"
+        + sep +
+        r"\s*(\d{1,2}),?\s+"
+        r"(20\d{2})"
+    )
+
+    for match in re.finditer(pattern, text, re.I):
+        month, d1, d2, y = match.groups()
+        m = short_months[month.lower()]
+        add(y, m, d1, m, d2)
+
+    # 德文日期格式
+
+    german_months = {
+        "Januar": 1,
+        "Februar": 2,
+        "März": 3,
+        "April": 4,
+        "Mai": 5,
+        "Juni": 6,
+        "Juli": 7,
+        "August": 8,
+        "September": 9,
+        "Oktober": 10,
+        "November": 11,
+        "Dezember": 12
+    }
+
+    german_pattern = "|".join(german_months)
+
+    pattern = (
+        r"(\d{1,2})\.?\s*"
+        r"(?:-|–|—|bis)\s*"
+        r"(\d{1,2})\.?\s+"
+        rf"({german_pattern})\s+"
+        r"(20\d{2})"
+    )
+
+    for match in re.finditer(pattern, text):
+        d1, d2, month, y = match.groups()
+        m = german_months[month]
+        add(y, m, d1, m, d2)
+
+
     return sorted(results)
 
 
