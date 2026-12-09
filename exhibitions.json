@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-09T15:48:04.703308+08:00",
-  "updateStatus": "共檢查 21 個來源，成功 8 個，未確認或失敗 13 個，新增 6 筆展覽。",
+  "lastUpdated": "2026-12-09T15:57:06.649022+08:00",
+  "updateStatus": "共檢查 21 個來源，成功 8 個，未確認或失敗 13 個，新增 0 筆展覽。",
   "exhibitions": [
     {
       "id": "himss-2027",
@@ -214,7 +214,7 @@
       "lastChecked": "2026-12-09"
     }
   ],
-  "lastAttempted": "2026-12-09T15:48:04.703308+08:00",
+  "lastAttempted": "2026-12-09T15:57:06.649022+08:00",
   "sourceReports": [
     {
       "source": "atlife",
@@ -244,19 +244,19 @@
       "source": "rehacare",
       "name": "德國復健照護展",
       "status": "success",
-      "message": "辨識 2 筆，新增 1 筆"
+      "message": "辨識 2 筆，新增 0 筆"
     },
     {
       "source": "medica",
       "name": "德國國際醫療展",
       "status": "success",
-      "message": "辨識 1 筆，新增 1 筆"
+      "message": "辨識 1 筆，新增 0 筆"
     },
     {
       "source": "himss",
       "name": "HIMSS 全球醫療資訊展",
       "status": "success",
-      "message": "辨識 3 筆，新增 1 筆"
+      "message": "辨識 3 筆，新增 0 筆"
     },
     {
       "source": "whx-dubai",
@@ -268,7 +268,7 @@
       "source": "care-show",
       "name": "英國照護展",
       "status": "success",
-      "message": "辨識 1 筆，新增 1 筆"
+      "message": "辨識 1 筆，新增 0 筆"
     },
     {
       "source": "health-plus-care",
@@ -298,13 +298,13 @@
       "source": "medical-fair-asia",
       "name": "亞洲國際醫療展",
       "status": "success",
-      "message": "辨識 1 筆，新增 1 筆"
+      "message": "辨識 1 筆，新增 0 筆"
     },
     {
       "source": "medical-fair-thailand",
       "name": "泰國國際醫療展",
       "status": "success",
-      "message": "辨識 1 筆，新增 1 筆"
+      "message": "辨識 1 筆，新增 0 筆"
     },
     {
       "source": "medical-fair-india",
