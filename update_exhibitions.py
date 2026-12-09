@@ -706,15 +706,30 @@ def merge_event(items, event):
 # 固定展覽展期追蹤
 # ==========================
 
+
+
 def track_dates(items, source, page, page_url):
 
     key, title, country, url, categories = source
 
+    trusted_pages = {
+        "https://dmea.de/en/trade-fair/plan-your-visit/opening-hours": "DMEA",
+        "https://www.rehacare.com": "REHACARE",
+        "https://www.medica-tradefair.com": "MEDICA",
+        "https://www.himssconference.com": "HIMSS Global Health Conference & Exhibition",
+        "https://www.careshow.co.uk": "Care Show",
+        "https://www.medicalfair-asia.com": "MEDICAL FAIR ASIA",
+        "https://www.medicalfair-thailand.com": "MEDICAL FAIR THAILAND"
+    }
+
+    current_page = page_url.rstrip("/")
+
     dates = extract_dates(page.text)
+
     print(f"診斷頁面：{page_url}")
     print(f"網頁文字長度：{len(page.text)}")
     print(f"辨識到的候選展期：{dates}")
-    
+
     groups = {}
 
     for start, end in dates:
@@ -730,6 +745,7 @@ def track_dates(items, source, page, page_url):
     for year, candidates in groups.items():
 
         if len(candidates) != 1:
+            print(f"{year} 有多組展期，暫不新增")
             continue
 
         start, end = next(iter(candidates))
@@ -758,23 +774,27 @@ def track_dates(items, source, page, page_url):
 
             continue
 
-        # 純文字日期只有在已驗證的
-        # DMEA 官方展期頁面才自動新增
-
-        if key != "dmea":
+        if current_page not in trusted_pages:
+            print("此頁面尚未開放自動新增")
             continue
+
+        if len(groups) != 1 and key != "dmea":
+            print("存在多年度候選展期，暫不新增")
+            continue
+
+        english_title = trusted_pages[current_page]
 
         event = {
             "id": event_id,
             "titleZh": f"{year} {title}",
-            "titleEn": f"DMEA {year}",
+            "titleEn": f"{english_title} {year}",
             "country": country,
             "city": "",
             "venue": "",
             "categories": categories,
             "startDate": start,
             "endDate": end,
-            "url": "https://dmea.de/en/",
+            "url": url,
             "registrationUrl": "",
             "description": "",
             "sourceUrl": page_url,
@@ -783,6 +803,8 @@ def track_dates(items, source, page, page_url):
 
         added += merge_event(items, event)
         confirmed += 1
+
+        print(f"已處理展覽：{title} {start} ~ {end}")
 
     return added, confirmed
 
