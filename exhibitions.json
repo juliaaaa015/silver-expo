@@ -1,7 +1,26 @@
 {
-  "lastUpdated": "2026-12-09T15:37:49.061277+08:00",
-  "updateStatus": "共檢查 21 個來源，成功 2 個，未確認或失敗 19 個，新增 0 筆展覽。",
+  "lastUpdated": "2026-12-09T15:48:04.703308+08:00",
+  "updateStatus": "共檢查 21 個來源，成功 8 個，未確認或失敗 13 個，新增 6 筆展覽。",
   "exhibitions": [
+    {
+      "id": "himss-2027",
+      "titleZh": "2027 HIMSS 全球醫療資訊展",
+      "titleEn": "HIMSS Global Health Conference & Exhibition 2027",
+      "country": "美國",
+      "city": "",
+      "venue": "",
+      "categories": [
+        "智慧醫療",
+        "遠距醫療"
+      ],
+      "startDate": "2027-04-05",
+      "endDate": "2027-04-08",
+      "url": "https://www.himssconference.com/",
+      "registrationUrl": "",
+      "description": "",
+      "sourceUrl": "https://www.himssconference.com/",
+      "lastChecked": "2026-12-09"
+    },
     {
       "id": "dmea-2027",
       "titleZh": "2027 德國數位醫療展",
@@ -62,6 +81,63 @@
       "lastChecked": "2026-12-09"
     },
     {
+      "id": "medical-fair-thailand-2027",
+      "titleZh": "2027 泰國國際醫療展",
+      "titleEn": "MEDICAL FAIR THAILAND 2027",
+      "country": "泰國",
+      "city": "",
+      "venue": "",
+      "categories": [
+        "輔具",
+        "智慧醫療"
+      ],
+      "startDate": "2027-09-08",
+      "endDate": "2027-09-10",
+      "url": "https://www.medicalfair-thailand.com/",
+      "registrationUrl": "",
+      "description": "",
+      "sourceUrl": "https://www.medicalfair-thailand.com/",
+      "lastChecked": "2026-12-09"
+    },
+    {
+      "id": "rehacare-2027",
+      "titleZh": "2027 德國復健照護展",
+      "titleEn": "REHACARE 2027",
+      "country": "德國",
+      "city": "",
+      "venue": "",
+      "categories": [
+        "輔具",
+        "長照"
+      ],
+      "startDate": "2027-09-15",
+      "endDate": "2027-09-18",
+      "url": "https://www.rehacare.com/",
+      "registrationUrl": "",
+      "description": "",
+      "sourceUrl": "https://www.rehacare.com/",
+      "lastChecked": "2026-12-09"
+    },
+    {
+      "id": "care-show-2027",
+      "titleZh": "2027 英國照護展",
+      "titleEn": "Care Show 2027",
+      "country": "英國",
+      "city": "",
+      "venue": "",
+      "categories": [
+        "長照",
+        "輔具"
+      ],
+      "startDate": "2027-10-06",
+      "endDate": "2027-10-07",
+      "url": "https://www.careshow.co.uk/",
+      "registrationUrl": "",
+      "description": "",
+      "sourceUrl": "https://www.careshow.co.uk/",
+      "lastChecked": "2026-12-09"
+    },
+    {
       "id": "hcr-2027",
       "titleZh": "2027 日本國際福祉機器展",
       "titleEn": "International Home Care and Rehabilitation Exhibition",
@@ -78,6 +154,25 @@
       "registrationUrl": "",
       "description": "介紹福祉機器、行動輔具、居家照護及復健相關設備。",
       "sourceUrl": "https://hcr.or.jp/en/information/77",
+      "lastChecked": "2026-12-09"
+    },
+    {
+      "id": "medica-2027",
+      "titleZh": "2027 德國國際醫療展",
+      "titleEn": "MEDICA 2027",
+      "country": "德國",
+      "city": "",
+      "venue": "",
+      "categories": [
+        "智慧醫療",
+        "輔具"
+      ],
+      "startDate": "2027-11-15",
+      "endDate": "2027-11-18",
+      "url": "https://www.medica-tradefair.com/",
+      "registrationUrl": "",
+      "description": "",
+      "sourceUrl": "https://www.medica-tradefair.com/",
       "lastChecked": "2026-12-09"
     },
     {
@@ -98,9 +193,28 @@
       "description": "聚焦數位健康、遠距醫療、人工智慧、電子病歷及醫療資訊科技。",
       "sourceUrl": "https://dmea.de/en/trade-fair/plan-your-visit/opening-hours/",
       "lastChecked": "2026-12-09"
+    },
+    {
+      "id": "medical-fair-asia-2028",
+      "titleZh": "2028 亞洲國際醫療展",
+      "titleEn": "MEDICAL FAIR ASIA 2028",
+      "country": "新加坡",
+      "city": "",
+      "venue": "",
+      "categories": [
+        "輔具",
+        "智慧醫療"
+      ],
+      "startDate": "2028-09-13",
+      "endDate": "2028-09-15",
+      "url": "https://www.medicalfair-asia.com/",
+      "registrationUrl": "",
+      "description": "",
+      "sourceUrl": "https://www.medicalfair-asia.com/",
+      "lastChecked": "2026-12-09"
     }
   ],
-  "lastAttempted": "2026-12-09T15:37:49.061277+08:00",
+  "lastAttempted": "2026-12-09T15:48:04.703308+08:00",
   "sourceReports": [
     {
       "source": "atlife",
@@ -129,20 +243,20 @@
     {
       "source": "rehacare",
       "name": "德國復健照護展",
-      "status": "unconfirmed",
-      "message": "未取得可確認的展期資料"
+      "status": "success",
+      "message": "辨識 2 筆，新增 1 筆"
     },
     {
       "source": "medica",
       "name": "德國國際醫療展",
-      "status": "unconfirmed",
-      "message": "未取得可確認的展期資料"
+      "status": "success",
+      "message": "辨識 1 筆，新增 1 筆"
     },
     {
       "source": "himss",
       "name": "HIMSS 全球醫療資訊展",
-      "status": "unconfirmed",
-      "message": "未取得可確認的展期資料"
+      "status": "success",
+      "message": "辨識 3 筆，新增 1 筆"
     },
     {
       "source": "whx-dubai",
@@ -153,8 +267,8 @@
     {
       "source": "care-show",
       "name": "英國照護展",
-      "status": "unconfirmed",
-      "message": "未取得可確認的展期資料"
+      "status": "success",
+      "message": "辨識 1 筆，新增 1 筆"
     },
     {
       "source": "health-plus-care",
@@ -183,14 +297,14 @@
     {
       "source": "medical-fair-asia",
       "name": "亞洲國際醫療展",
-      "status": "unconfirmed",
-      "message": "未取得可確認的展期資料"
+      "status": "success",
+      "message": "辨識 1 筆，新增 1 筆"
     },
     {
       "source": "medical-fair-thailand",
       "name": "泰國國際醫療展",
-      "status": "unconfirmed",
-      "message": "未取得可確認的展期資料"
+      "status": "success",
+      "message": "辨識 1 筆，新增 1 筆"
     },
     {
       "source": "medical-fair-india",
