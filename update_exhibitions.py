@@ -105,7 +105,7 @@ SOURCES = [
      ["智慧醫療", "長照"]),
 
     ("healthcare-week", "澳洲醫療照護展",
-     "澳洲", "https://www.austhealthweek.com.au/",
+     "澳洲", "https://www.australianhealthcareweek.com/events-austhealthweek",
      ["智慧醫療", "長照"]),
 
     ("eldercare", "日本高齡照護展",
