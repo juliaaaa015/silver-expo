@@ -833,12 +833,13 @@ def main():
                     )
                     matched += 1
 
-            count, confirmed = track_dates(
-                items, source, page, final_url
-            )
+            for current, current_url in pages:
+                count, confirmed = track_dates(
+                    items, source, current, current_url
+                )
 
-            source_added += count
-            matched += confirmed
+                source_added += count
+                matched += confirmed
             added += source_added
 
             if matched:
