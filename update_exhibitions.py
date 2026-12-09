@@ -711,6 +711,10 @@ def track_dates(items, source, page, page_url):
     key, title, country, url, categories = source
 
     dates = extract_dates(page.text)
+    print(f"診斷頁面：{page_url}")
+    print(f"網頁文字長度：{len(page.text)}")
+    print(f"辨識到的候選展期：{dates}")
+    
     groups = {}
 
     for start, end in dates:
