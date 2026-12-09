@@ -4,11 +4,12 @@ name: Silver Expo 自動更新展覽資訊
 on:
   schedule:
     - cron: '0 0 * * *'
-
   workflow_dispatch:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: silver-expo-update
@@ -16,19 +17,20 @@ concurrency:
 
 jobs:
   update-exhibitions:
-
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
 
     steps:
-
       - name: 取得網站程式碼
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: 設定 Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+
+      - name: 檢查 Python 語法
+        run: python -m py_compile update_exhibitions.py
 
       - name: 自動蒐集展覽資訊
         run: python update_exhibitions.py
@@ -39,13 +41,41 @@ jobs:
       - name: 儲存更新後的展覽資料
         run: |
           git config user.name "Silver Expo Bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
+          git config user.email "silver-expo-bot@users.noreply.github.com"
           git add exhibitions.json
 
           if git diff --cached --quiet; then
-            echo "沒有新的資料變更"
+            echo "沒有需要更新的資料"
           else
             git commit -m "🎀 自動更新展覽資訊"
             git push
           fi
+
+      - name: 準備網站檔案
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+          cp style.css _site/
+          cp script.js _site/
+          cp exhibitions.json _site/
+
+      - name: 設定 GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: 上傳網站
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: update-exhibitions
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: 自動發布網站
+        id: deployment
+        uses: actions/deploy-pages@v4
