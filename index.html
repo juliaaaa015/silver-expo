@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff0f5">
+  <title>銀髮展覽通｜Silver Expo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- 漂浮裝飾 -->
+  <div class="decorations" aria-hidden="true">
+    <span class="deco d1">🎀</span>
+    <span class="deco d2">✿</span>
+    <span class="deco d3">♡</span>
+    <span class="deco d4">🌷</span>
+    <span class="deco d5">✧</span>
+    <span class="deco d6">🫧</span>
+    <span class="deco d7">♡</span>
+    <span class="deco d8">🎀</span>
+    <span class="deco d9">✿</span>
+    <span class="deco d10">🌸</span>
+  </div>
+
+  <!-- 頁首 -->
+  <header class="header">
+    <div class="brand">
+      <span aria-hidden="true">🎀</span>
+      Silver Expo
+      <span aria-hidden="true">♡</span>
+    </div>
+    <p>銀髮產業展覽資訊平台</p>
+  </header>
+
+  <main class="container">
+
+    <!-- 歡迎區 -->
+    <section class="hero">
+
+      <div class="hero-ribbon" aria-hidden="true">
+        ୨୧
+      </div>
+
+      <div class="hero-label">
+        ✧ Explore • Discover • Care ✧
+      </div>
+
+      <h1>銀髮展覽通</h1>
+
+      <div class="hero-subtitle">
+        ♡ Silver Expo Collection ♡
+      </div>
+
+      <p>
+        探索銀髮新知，遇見照護的更多可能。
+      </p>
+
+      <p class="hero-description">
+        一站掌握國內外輔具、長照、
+        遠距醫療及智慧醫療展覽資訊。
+      </p>
+
+      <div class="hero-flowers" aria-hidden="true">
+        🌷 ♡ 🌸 ♡ 🌷
+      </div>
+
+    </section>
+
+    <!-- 統計資訊 -->
+    <section class="stats-grid" aria-label="展覽統計">
+
+      <div class="stat-card stat-pink">
+        <span class="stat-icon">🎟️</span>
+        <strong id="total-count">—</strong>
+        <span>全部展覽</span>
+      </div>
+
+      <div class="stat-card stat-purple">
+        <span class="stat-icon">🌏</span>
+        <strong id="country-count">—</strong>
+        <span>涵蓋國家</span>
+      </div>
+
+      <div class="stat-card stat-peach">
+        <span class="stat-icon">🗓️</span>
+        <strong id="upcoming-count">—</strong>
+        <span>即將開始</span>
+      </div>
+
+      <div class="stat-card stat-mint">
+        <span class="stat-icon">🌷</span>
+        <strong id="ongoing-count">—</strong>
+        <span>展覽進行中</span>
+      </div>
+
+    </section>
+
+    <!-- 展覽分類 -->
+    <section class="category-section">
+
+      <div class="section-heading">
+        <span aria-hidden="true">୨୧</span>
+        <h2>探索展覽分類</h2>
+        <span aria-hidden="true">୨୧</span>
+      </div>
+
+      <div class="category-grid">
+
+        <button type="button"
+          class="category-card category-assist"
+          data-category="輔具">
+          <span class="category-icon">🦽</span>
+          <strong>輔具</strong>
+          <small>Assistive Technology</small>
+          <span class="category-decoration">♡</span>
+        </button>
+
+        <button type="button"
+          class="category-card category-care"
+          data-category="長照">
+          <span class="category-icon">🫶🏻</span>
+          <strong>長期照護</strong>
+          <small>Long-term Care</small>
+          <span class="category-decoration">✿</span>
+        </button>
+
+        <button type="button"
+          class="category-card category-remote"
+          data-category="遠距醫療">
+          <span class="category-icon">💻</span>
+          <strong>遠距醫療</strong>
+          <small>Telemedicine</small>
+          <span class="category-decoration">✧</span>
+        </button>
+
+        <button type="button"
+          class="category-card category-smart"
+          data-category="智慧醫療">
+          <span class="category-icon">🩺</span>
+          <strong>智慧醫療</strong>
+          <small>Smart Healthcare</small>
+          <span class="category-decoration">♡</span>
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- 搜尋與篩選 -->
+    <section class="filter-panel">
+
+      <div class="section-heading">
+        <span aria-hidden="true">🎀</span>
+        <h2>尋找喜歡的展覽</h2>
+      </div>
+
+      <label for="search">關鍵字搜尋</label>
+
+      <input type="search"
+        id="search"
+        placeholder="輸入展覽名稱、地點或關鍵字">
+
+      <div class="filter-grid">
+
+        <div class="filter-item">
+          <label for="category">展覽類別</label>
+          <select id="category">
+            <option value="">全部類別</option>
+            <option value="輔具">輔具</option>
+            <option value="長照">長照</option>
+            <option value="遠距醫療">遠距醫療</option>
+            <option value="智慧醫療">智慧醫療</option>
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <label for="region">展覽地區</label>
+          <select id="region">
+            <option value="">全部地區</option>
+            <option value="國內">國內展覽</option>
+            <option value="國外">國外展覽</option>
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <label for="country">國家</label>
+          <select id="country">
+            <option value="">全部國家</option>
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <label for="year">年份</label>
+          <select id="year">
+            <option value="">全部年份</option>
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <label for="month">月份</label>
+          <select id="month">
+            <option value="">全部月份</option>
+            <option value="1">1 月</option>
+            <option value="2">2 月</option>
+            <option value="3">3 月</option>
+            <option value="4">4 月</option>
+            <option value="5">5 月</option>
+            <option value="6">6 月</option>
+            <option value="7">7 月</option>
+            <option value="8">8 月</option>
+            <option value="9">9 月</option>
+            <option value="10">10 月</option>
+            <option value="11">11 月</option>
+            <option value="12">12 月</option>
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <label for="status">展覽狀態</label>
+          <select id="status">
+            <option value="">全部狀態</option>
+            <option value="upcoming">即將開始</option>
+            <option value="ongoing">展覽中</option>
+            <option value="ended">已結束</option>
+            <option value="unknown">日期待公布</option>
+          </select>
+        </div>
+
+      </div>
+
+      <button type="button"
+        id="reset-filters"
+        class="reset-button">
+        ↻ 清除所有篩選
+      </button>
+
+    </section>
+
+    <!-- 蝴蝶結分隔線 -->
+    <div class="ribbon-divider" aria-hidden="true">
+      <span></span>
+      🎀
+      <span></span>
+    </div>
+
+    <!-- 展覽列表 -->
+    <section class="exhibition-section">
+
+      <div class="section-heading">
+        <span aria-hidden="true">🌸</span>
+        <h2>展覽資訊一覽</h2>
+      </div>
+
+      <div class="list-toolbar">
+
+        <p id="result-count" aria-live="polite">
+          正在載入展覽資訊...
+        </p>
+
+        <select id="sort" aria-label="展覽排序">
+          <option value="date-asc">日期由近至遠</option>
+          <option value="date-desc">日期由遠至近</option>
+          <option value="name">依展覽名稱</option>
+        </select>
+
+      </div>
+
+      <div id="exhibition-list"
+        class="exhibition-grid"
+        aria-live="polite">
+      </div>
+
+      <div id="empty-state" hidden>
+        <span aria-hidden="true">🧸</span>
+        <h3>沒有符合條件的展覽</h3>
+        <p>試著調整搜尋條件看看吧！</p>
+      </div>
+
+      <p id="error-message" role="alert" hidden>
+        暫時無法載入展覽資訊，請稍後重新整理。
+      </p>
+
+    </section>
+
+    <!-- 資料更新資訊 -->
+    <section class="update-panel">
+
+      <span class="update-icon" aria-hidden="true">
+        💌
+      </span>
+
+      <div>
+        <h3>展覽資訊更新</h3>
+
+        <p>
+          最後成功更新：
+          <time id="last-updated">尚未取得</time>
+        </p>
+
+        <p id="update-status">
+          資料更新狀態待確認
+        </p>
+
+        <small>
+          展覽日期及報名資訊以主辦單位公告為準。
+        </small>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="footer">
+
+    <div class="footer-decoration" aria-hidden="true">
+      ✧ ♡ ୨୧ ♡ ✧
+    </div>
+
+    <h2>🎀 Silver Expo</h2>
+
+    <p>銀髮展覽通</p>
+
+    <p>探索更多可能，讓照護更美好。</p>
+
+    <small>
+      銀髮產業展覽資訊整理平台｜學生專題作品
+    </small>
+
+    <div class="footer-hearts" aria-hidden="true">
+      ♡ ♡ ♡
+    </div>
+
+  </footer>
+
+  <button type="button"
+    id="back-to-top"
+    class="back-to-top"
+    aria-label="返回頁首">
+    ↑
+  </button>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
