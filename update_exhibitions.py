@@ -39,7 +39,7 @@ SOURCES = [
      ["輔具", "智慧醫療"]),
 
     ("hcr", "日本國際福祉機器展",
-     "日本", "https://hcr.or.jp/en/information/77",
+     "日本", "https://hcr.or.jp/en/exhibitors/",
      ["輔具", "長照"]),
 
     ("dmea", "德國數位醫療展",
@@ -97,11 +97,11 @@ SOURCES = [
      ["智慧醫療", "輔具"]),
 
     ("expomed", "土耳其國際醫療展",
-     "土耳其", "https://www.expomedistanbul.com/",
+     "土耳其", "https://expomedistanbul.com/en/Home/about-the-fair",
      ["輔具", "智慧醫療"]),
 
     ("santexpo", "法國健康醫療展",
-     "法國", "https://www.santexpo.com/",
+     "法國", "https://www.santexpo.com/en/content/informations-pratiques",
      ["智慧醫療", "長照"]),
 
     ("healthcare-week", "澳洲醫療照護展",
@@ -368,13 +368,25 @@ def valid_range(start, end):
         return False
 
 
+
 def extract_dates(text):
 
     text = normalize(text)
+
     text = re.sub(
         r"\((?:Mon|Tue|Wed|Thu|Fri|Sat|Sun|[月火水木金土日一二三四五六])[^)]*\)",
         "", text, flags=re.I
     )
+
+    text = re.sub(
+        r"\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b,?\s*",
+        "",
+        text,
+        flags=re.I
+    )
+
+    text = normalize(text)
+
 
     results = set()
     sep = r"(?:-|–|—|~|至|到|to|bis)"
@@ -843,6 +855,9 @@ def track_dates(items, source, page, page_url):
         "https://www.medicalfair-asia.com": "MEDICAL FAIR ASIA",
         "https://www.medicalfair-thailand.com": "MEDICAL FAIR THAILAND",
         "https://www.australianhealthcareweek.com/events-austhealthweek": "Australian Healthcare Week"
+        "https://hcr.or.jp/en/exhibitors": "H.C.R.",
+        "https://expomedistanbul.com/en/Home/about-the-fair": "Expomed Eurasia",
+        "https://www.santexpo.com/en/content/informations-pratiques": "SantExpo"
     }
 
     current_page = page_url.rstrip("/")
