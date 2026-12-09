@@ -835,13 +835,16 @@ def track_dates(items, source, page, page_url):
         )
 
     trusted_pages = {
+
+    trusted_pages = {
         "https://dmea.de/en/trade-fair/plan-your-visit/opening-hours": "DMEA",
         "https://www.rehacare.com": "REHACARE",
         "https://www.medica-tradefair.com": "MEDICA",
         "https://www.himssconference.com": "HIMSS Global Health Conference & Exhibition",
         "https://www.careshow.co.uk": "Care Show",
         "https://www.medicalfair-asia.com": "MEDICAL FAIR ASIA",
-        "https://www.medicalfair-thailand.com": "MEDICAL FAIR THAILAND"
+        "https://www.medicalfair-thailand.com": "MEDICAL FAIR THAILAND",
+        "https://www.australianhealthcareweek.com/events-austhealthweek": "Australian Healthcare Week"
     }
 
     current_page = page_url.rstrip("/")
