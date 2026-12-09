@@ -1,7 +1,44 @@
 {
-  "lastUpdated": "2026-12-09T15:57:06.649022+08:00",
-  "updateStatus": "共檢查 21 個來源，成功 8 個，未確認或失敗 13 個，新增 0 筆展覽。",
+  "lastUpdated": "2026-12-09T16:05:18.015022+08:00",
+  "updateStatus": "共檢查 21 個來源，成功 10 個，未確認或失敗 11 個，新增 8 筆展覽。",
   "exhibitions": [
+    {
+      "id": "abilities-expo-los-angeles-2027",
+      "titleZh": "2027 美國輔具展－洛杉磯站",
+      "titleEn": "Abilities Expo Los Angeles 2027",
+      "country": "美國",
+      "city": "洛杉磯",
+      "venue": "",
+      "categories": [
+        "輔具"
+      ],
+      "startDate": "2027-01-14",
+      "endDate": "2027-01-16",
+      "url": "https://www.abilities.com/",
+      "registrationUrl": "",
+      "description": "",
+      "sourceUrl": "https://www.abilities.com/",
+      "lastChecked": "2026-12-09"
+    },
+    {
+      "id": "medical-fair-india-new-delhi-2027",
+      "titleZh": "2027 印度國際醫療展－新德里站",
+      "titleEn": "Medical Fair India New Delhi 2027",
+      "country": "印度",
+      "city": "新德里",
+      "venue": "",
+      "categories": [
+        "智慧醫療",
+        "輔具"
+      ],
+      "startDate": "2027-03-13",
+      "endDate": "2027-03-15",
+      "url": "https://www.medicalfair-india.com/",
+      "registrationUrl": "",
+      "description": "",
+      "sourceUrl": "https://www.medicalfair-india.com/",
+      "lastChecked": "2026-12-09"
+    },
     {
       "id": "himss-2027",
       "titleZh": "2027 HIMSS 全球醫療資訊展",
@@ -41,6 +78,24 @@
       "lastChecked": "2026-12-09"
     },
     {
+      "id": "abilities-expo-new-york-2027",
+      "titleZh": "2027 美國輔具展－紐約都會區站",
+      "titleEn": "Abilities Expo New York Metro 2027",
+      "country": "美國",
+      "city": "紐約都會區",
+      "venue": "",
+      "categories": [
+        "輔具"
+      ],
+      "startDate": "2027-04-30",
+      "endDate": "2027-05-02",
+      "url": "https://www.abilities.com/",
+      "registrationUrl": "",
+      "description": "",
+      "sourceUrl": "https://www.abilities.com/",
+      "lastChecked": "2026-12-09"
+    },
+    {
       "id": "atlife-2027",
       "titleZh": "2027 臺灣輔具暨長期照護大展",
       "titleEn": "ATLife 2027",
@@ -58,6 +113,24 @@
       "registrationUrl": "https://www.chanchao.com.tw/ATLife/visitor.asp",
       "description": "展示生活輔具、長期照護服務、智慧照護科技及高齡生活相關產品。",
       "sourceUrl": "https://www.chanchao.com.tw/ATLife/",
+      "lastChecked": "2026-12-09"
+    },
+    {
+      "id": "abilities-expo-chicago-2027",
+      "titleZh": "2027 美國輔具展－芝加哥站",
+      "titleEn": "Abilities Expo Chicago 2027",
+      "country": "美國",
+      "city": "芝加哥",
+      "venue": "",
+      "categories": [
+        "輔具"
+      ],
+      "startDate": "2027-06-11",
+      "endDate": "2027-06-13",
+      "url": "https://www.abilities.com/",
+      "registrationUrl": "",
+      "description": "",
+      "sourceUrl": "https://www.abilities.com/",
       "lastChecked": "2026-12-09"
     },
     {
@@ -81,6 +154,43 @@
       "lastChecked": "2026-12-09"
     },
     {
+      "id": "abilities-expo-houston-2027",
+      "titleZh": "2027 美國輔具展－休士頓站",
+      "titleEn": "Abilities Expo Houston 2027",
+      "country": "美國",
+      "city": "休士頓",
+      "venue": "",
+      "categories": [
+        "輔具"
+      ],
+      "startDate": "2027-08-06",
+      "endDate": "2027-08-08",
+      "url": "https://www.abilities.com/",
+      "registrationUrl": "",
+      "description": "",
+      "sourceUrl": "https://www.abilities.com/",
+      "lastChecked": "2026-12-09"
+    },
+    {
+      "id": "medical-fair-india-mumbai-2027",
+      "titleZh": "2027 印度國際醫療展－孟買站",
+      "titleEn": "Medical Fair India Mumbai 2027",
+      "country": "印度",
+      "city": "孟買",
+      "venue": "",
+      "categories": [
+        "智慧醫療",
+        "輔具"
+      ],
+      "startDate": "2027-08-20",
+      "endDate": "2027-08-22",
+      "url": "https://www.medicalfair-india.com/",
+      "registrationUrl": "",
+      "description": "",
+      "sourceUrl": "https://www.medicalfair-india.com/",
+      "lastChecked": "2026-12-09"
+    },
+    {
       "id": "medical-fair-thailand-2027",
       "titleZh": "2027 泰國國際醫療展",
       "titleEn": "MEDICAL FAIR THAILAND 2027",
@@ -97,6 +207,24 @@
       "registrationUrl": "",
       "description": "",
       "sourceUrl": "https://www.medicalfair-thailand.com/",
+      "lastChecked": "2026-12-09"
+    },
+    {
+      "id": "abilities-expo-phoenix-2027",
+      "titleZh": "2027 美國輔具展－鳳凰城站",
+      "titleEn": "Abilities Expo Phoenix 2027",
+      "country": "美國",
+      "city": "鳳凰城",
+      "venue": "",
+      "categories": [
+        "輔具"
+      ],
+      "startDate": "2027-09-10",
+      "endDate": "2027-09-12",
+      "url": "https://www.abilities.com/",
+      "registrationUrl": "",
+      "description": "",
+      "sourceUrl": "https://www.abilities.com/",
       "lastChecked": "2026-12-09"
     },
     {
@@ -135,6 +263,24 @@
       "registrationUrl": "",
       "description": "",
       "sourceUrl": "https://www.careshow.co.uk/",
+      "lastChecked": "2026-12-09"
+    },
+    {
+      "id": "abilities-expo-orlando-2027",
+      "titleZh": "2027 美國輔具展－奧蘭多站",
+      "titleEn": "Abilities Expo Orlando 2027",
+      "country": "美國",
+      "city": "奧蘭多",
+      "venue": "",
+      "categories": [
+        "輔具"
+      ],
+      "startDate": "2027-10-08",
+      "endDate": "2027-10-10",
+      "url": "https://www.abilities.com/",
+      "registrationUrl": "",
+      "description": "",
+      "sourceUrl": "https://www.abilities.com/",
       "lastChecked": "2026-12-09"
     },
     {
@@ -214,7 +360,7 @@
       "lastChecked": "2026-12-09"
     }
   ],
-  "lastAttempted": "2026-12-09T15:57:06.649022+08:00",
+  "lastAttempted": "2026-12-09T16:05:18.015022+08:00",
   "sourceReports": [
     {
       "source": "atlife",
@@ -279,8 +425,8 @@
     {
       "source": "abilities-expo",
       "name": "美國輔具展",
-      "status": "unconfirmed",
-      "message": "未取得可確認的展期資料"
+      "status": "success",
+      "message": "辨識 6 筆，新增 6 筆"
     },
     {
       "source": "reha-homecare",
@@ -309,8 +455,8 @@
     {
       "source": "medical-fair-india",
       "name": "印度國際醫療展",
-      "status": "unconfirmed",
-      "message": "未取得可確認的展期資料"
+      "status": "success",
+      "message": "辨識 2 筆，新增 2 筆"
     },
     {
       "source": "expomed",
@@ -327,8 +473,8 @@
     {
       "source": "healthcare-week",
       "name": "澳洲醫療照護展",
-      "status": "failed",
-      "message": "無法確認擷取權限"
+      "status": "unconfirmed",
+      "message": "未取得可確認的展期資料"
     },
     {
       "source": "eldercare",
