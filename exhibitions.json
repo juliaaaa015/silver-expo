@@ -1,8 +1,26 @@
-
 {
-  "lastUpdated": "2026-12-09T00:00:00+08:00",
-  "updateStatus": "初始官方資料已建立，自動更新尚未啟用",
+  "lastUpdated": "2026-12-09T13:37:04.320384+08:00",
+  "updateStatus": "本次成功檢查 1 個來源，未能更新 3 個來源，新增 1 筆，修改 0 筆展期。",
   "exhibitions": [
+    {
+      "id": "dmea-2027",
+      "titleZh": "2027 德國數位醫療展",
+      "titleEn": "DMEA 2027",
+      "country": "德國",
+      "city": "慕尼黑",
+      "venue": "Messe München",
+      "categories": [
+        "遠距醫療",
+        "智慧醫療"
+      ],
+      "startDate": "2027-04-13",
+      "endDate": "2027-04-15",
+      "url": "https://dmea.de/en/",
+      "registrationUrl": "https://dmea.de/en/trade-fair/tickets/",
+      "description": "聚焦數位健康、遠距醫療、人工智慧、電子病歷及醫療資訊科技。",
+      "sourceUrl": "https://dmea.de/en/trade-fair/plan-your-visit/opening-hours/",
+      "lastChecked": "2026-12-09"
+    },
     {
       "id": "atlife-2027",
       "titleZh": "2027 臺灣輔具暨長期照護大展",
@@ -63,23 +81,24 @@
       "lastChecked": "2026-12-09"
     },
     {
-      "id": "dmea-2027",
-      "titleZh": "2027 德國數位醫療展",
-      "titleEn": "DMEA 2027",
+      "id": "dmea-2028",
+      "titleZh": "2028 德國數位醫療展",
+      "titleEn": "DMEA 2028",
       "country": "德國",
-      "city": "慕尼黑",
-      "venue": "Messe München",
+      "city": "",
+      "venue": "",
       "categories": [
         "遠距醫療",
         "智慧醫療"
       ],
-      "startDate": "2027-04-13",
-      "endDate": "2027-04-15",
+      "startDate": "2028-05-09",
+      "endDate": "2028-05-11",
       "url": "https://dmea.de/en/",
-      "registrationUrl": "https://dmea.de/en/trade-fair/tickets/",
+      "registrationUrl": "",
       "description": "聚焦數位健康、遠距醫療、人工智慧、電子病歷及醫療資訊科技。",
-      "sourceUrl": "https://dmea.de/en/facts/",
+      "sourceUrl": "https://dmea.de/en/trade-fair/plan-your-visit/opening-hours/",
       "lastChecked": "2026-12-09"
     }
-  ]
+  ],
+  "lastAttempted": "2026-12-09T13:37:04.320384+08:00"
 }
