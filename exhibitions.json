@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-09T17:07:13.963005+08:00",
-  "updateStatus": "共檢查 21 個來源，成功 10 個，未確認或失敗 11 個，新增 0 筆展覽。",
+  "lastUpdated": "2026-12-10T11:04:24.298892+08:00",
+  "updateStatus": "共檢查 21 個來源，成功 12 個，未確認或失敗 9 個，新增 3 筆展覽。",
   "exhibitions": [
     {
       "id": "abilities-expo-los-angeles-2027",
@@ -18,7 +18,7 @@
       "registrationUrl": "",
       "description": "",
       "sourceUrl": "https://www.abilities.com/",
-      "lastChecked": "2026-12-09"
+      "lastChecked": "2026-12-10"
     },
     {
       "id": "medical-fair-india-new-delhi-2027",
@@ -37,7 +37,7 @@
       "registrationUrl": "",
       "description": "",
       "sourceUrl": "https://www.medicalfair-india.com/",
-      "lastChecked": "2026-12-09"
+      "lastChecked": "2026-12-10"
     },
     {
       "id": "himss-2027",
@@ -56,7 +56,7 @@
       "registrationUrl": "",
       "description": "",
       "sourceUrl": "https://www.himssconference.com/",
-      "lastChecked": "2026-12-09"
+      "lastChecked": "2026-12-10"
     },
     {
       "id": "dmea-2027",
@@ -75,7 +75,26 @@
       "registrationUrl": "https://dmea.de/en/trade-fair/tickets/",
       "description": "聚焦數位健康、遠距醫療、人工智慧、電子病歷及醫療資訊科技。",
       "sourceUrl": "https://dmea.de/en/trade-fair/plan-your-visit/opening-hours/",
-      "lastChecked": "2026-12-09"
+      "lastChecked": "2026-12-10"
+    },
+    {
+      "id": "expomed-2027",
+      "titleZh": "2027 土耳其國際醫療展",
+      "titleEn": "Expomed Eurasia 2027",
+      "country": "土耳其",
+      "city": "",
+      "venue": "",
+      "categories": [
+        "輔具",
+        "智慧醫療"
+      ],
+      "startDate": "2027-04-15",
+      "endDate": "2027-04-18",
+      "url": "https://expomedistanbul.com/en/Home/about-the-fair",
+      "registrationUrl": "",
+      "description": "",
+      "sourceUrl": "https://expomedistanbul.com/en/Home/about-the-fair",
+      "lastChecked": "2026-12-10"
     },
     {
       "id": "abilities-expo-new-york-2027",
@@ -93,7 +112,7 @@
       "registrationUrl": "",
       "description": "",
       "sourceUrl": "https://www.abilities.com/",
-      "lastChecked": "2026-12-09"
+      "lastChecked": "2026-12-10"
     },
     {
       "id": "atlife-2027",
@@ -113,7 +132,44 @@
       "registrationUrl": "https://www.chanchao.com.tw/ATLife/visitor.asp",
       "description": "展示生活輔具、長期照護服務、智慧照護科技及高齡生活相關產品。",
       "sourceUrl": "https://www.chanchao.com.tw/ATLife/",
-      "lastChecked": "2026-12-09"
+      "lastChecked": "2026-12-10"
+    },
+    {
+      "id": "santexpo-1bc24d2139c1-2027",
+      "titleZh": "Santexpo Mai 2027",
+      "titleEn": "",
+      "country": "法國",
+      "city": "",
+      "venue": "",
+      "categories": [
+        "智慧醫療"
+      ],
+      "startDate": "2027-05-25",
+      "endDate": "2027-05-27",
+      "url": "https://www.santexpo.com/en/content/informations-pratiques",
+      "registrationUrl": "",
+      "description": "",
+      "sourceUrl": "https://www.santexpo.com/en/content/informations-pratiques",
+      "lastChecked": "2026-12-10"
+    },
+    {
+      "id": "santexpo-2027",
+      "titleZh": "2027 法國健康醫療展",
+      "titleEn": "SantExpo 2027",
+      "country": "法國",
+      "city": "",
+      "venue": "",
+      "categories": [
+        "智慧醫療",
+        "長照"
+      ],
+      "startDate": "2027-05-25",
+      "endDate": "2027-05-27",
+      "url": "https://www.santexpo.com/en/content/informations-pratiques",
+      "registrationUrl": "",
+      "description": "",
+      "sourceUrl": "https://www.santexpo.com/en/content/informations-pratiques",
+      "lastChecked": "2026-12-10"
     },
     {
       "id": "abilities-expo-chicago-2027",
@@ -131,7 +187,7 @@
       "registrationUrl": "",
       "description": "",
       "sourceUrl": "https://www.abilities.com/",
-      "lastChecked": "2026-12-09"
+      "lastChecked": "2026-12-10"
     },
     {
       "id": "medical-taiwan-2027",
@@ -169,7 +225,7 @@
       "registrationUrl": "",
       "description": "",
       "sourceUrl": "https://www.abilities.com/",
-      "lastChecked": "2026-12-09"
+      "lastChecked": "2026-12-10"
     },
     {
       "id": "medical-fair-india-mumbai-2027",
@@ -188,7 +244,7 @@
       "registrationUrl": "",
       "description": "",
       "sourceUrl": "https://www.medicalfair-india.com/",
-      "lastChecked": "2026-12-09"
+      "lastChecked": "2026-12-10"
     },
     {
       "id": "medical-fair-thailand-2027",
@@ -207,7 +263,7 @@
       "registrationUrl": "",
       "description": "",
       "sourceUrl": "https://www.medicalfair-thailand.com/",
-      "lastChecked": "2026-12-09"
+      "lastChecked": "2026-12-10"
     },
     {
       "id": "abilities-expo-phoenix-2027",
@@ -225,7 +281,7 @@
       "registrationUrl": "",
       "description": "",
       "sourceUrl": "https://www.abilities.com/",
-      "lastChecked": "2026-12-09"
+      "lastChecked": "2026-12-10"
     },
     {
       "id": "rehacare-2027",
@@ -244,7 +300,7 @@
       "registrationUrl": "",
       "description": "",
       "sourceUrl": "https://www.rehacare.com/",
-      "lastChecked": "2026-12-09"
+      "lastChecked": "2026-12-10"
     },
     {
       "id": "care-show-2027",
@@ -263,7 +319,7 @@
       "registrationUrl": "",
       "description": "",
       "sourceUrl": "https://www.careshow.co.uk/",
-      "lastChecked": "2026-12-09"
+      "lastChecked": "2026-12-10"
     },
     {
       "id": "abilities-expo-orlando-2027",
@@ -281,7 +337,7 @@
       "registrationUrl": "",
       "description": "",
       "sourceUrl": "https://www.abilities.com/",
-      "lastChecked": "2026-12-09"
+      "lastChecked": "2026-12-10"
     },
     {
       "id": "hcr-2027",
@@ -319,7 +375,7 @@
       "registrationUrl": "",
       "description": "",
       "sourceUrl": "https://www.medica-tradefair.com/",
-      "lastChecked": "2026-12-09"
+      "lastChecked": "2026-12-10"
     },
     {
       "id": "dmea-2028",
@@ -338,7 +394,7 @@
       "registrationUrl": "",
       "description": "聚焦數位健康、遠距醫療、人工智慧、電子病歷及醫療資訊科技。",
       "sourceUrl": "https://dmea.de/en/trade-fair/plan-your-visit/opening-hours/",
-      "lastChecked": "2026-12-09"
+      "lastChecked": "2026-12-10"
     },
     {
       "id": "medical-fair-asia-2028",
@@ -357,10 +413,10 @@
       "registrationUrl": "",
       "description": "",
       "sourceUrl": "https://www.medicalfair-asia.com/",
-      "lastChecked": "2026-12-09"
+      "lastChecked": "2026-12-10"
     }
   ],
-  "lastAttempted": "2026-12-09T17:07:13.963005+08:00",
+  "lastAttempted": "2026-12-10T11:04:24.298892+08:00",
   "sourceReports": [
     {
       "source": "atlife",
@@ -461,14 +517,14 @@
     {
       "source": "expomed",
       "name": "土耳其國際醫療展",
-      "status": "unconfirmed",
-      "message": "未取得可確認的展期資料"
+      "status": "success",
+      "message": "辨識 1 筆，新增 1 筆"
     },
     {
       "source": "santexpo",
       "name": "法國健康醫療展",
-      "status": "unconfirmed",
-      "message": "未取得可確認的展期資料"
+      "status": "success",
+      "message": "辨識 2 筆，新增 2 筆"
     },
     {
       "source": "healthcare-week",
