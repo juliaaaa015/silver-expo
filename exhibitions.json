@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-10T11:27:35.745000+08:00",
-  "updateStatus": "共檢查 21 個來源，成功 13 個，未確認或失敗 8 個，新增 1 筆展覽。",
+  "lastUpdated": "2026-12-10T13:26:53.105602+08:00",
+  "updateStatus": "共檢查 21 個來源，成功 12 個，未確認或失敗 9 個，新增 0 筆展覽。",
   "exhibitions": [
     {
       "id": "abilities-expo-los-angeles-2027",
@@ -8,7 +8,7 @@
       "titleEn": "Abilities Expo Los Angeles 2027",
       "country": "美國",
       "city": "洛杉磯",
-      "venue": "",
+      "venue": "Long Beach Convention Center",
       "categories": [
         "輔具"
       ],
@@ -26,7 +26,7 @@
       "titleEn": "Medical Fair India New Delhi 2027",
       "country": "印度",
       "city": "新德里",
-      "venue": "",
+      "venue": "Bharat Mandapam",
       "categories": [
         "智慧醫療",
         "輔具"
@@ -121,7 +121,7 @@
       "titleEn": "Abilities Expo New York Metro 2027",
       "country": "美國",
       "city": "紐約都會區",
-      "venue": "",
+      "venue": "New Jersey Convention Center",
       "categories": [
         "輔具"
       ],
@@ -178,7 +178,7 @@
       "titleEn": "Abilities Expo Chicago 2027",
       "country": "美國",
       "city": "芝加哥",
-      "venue": "",
+      "venue": "Renaissance Schaumburg Convention Center",
       "categories": [
         "輔具"
       ],
@@ -216,7 +216,7 @@
       "titleEn": "Abilities Expo Houston 2027",
       "country": "美國",
       "city": "休士頓",
-      "venue": "",
+      "venue": "NRG Center",
       "categories": [
         "輔具"
       ],
@@ -234,7 +234,7 @@
       "titleEn": "Medical Fair India Mumbai 2027",
       "country": "印度",
       "city": "孟買",
-      "venue": "",
+      "venue": "Bombay Exhibition Center",
       "categories": [
         "智慧醫療",
         "輔具"
@@ -272,7 +272,7 @@
       "titleEn": "Abilities Expo Phoenix 2027",
       "country": "美國",
       "city": "鳳凰城",
-      "venue": "",
+      "venue": "WestWorld of Scottsdale",
       "categories": [
         "輔具"
       ],
@@ -328,7 +328,7 @@
       "titleEn": "Abilities Expo Orlando 2027",
       "country": "美國",
       "city": "奧蘭多",
-      "venue": "",
+      "venue": "OHP Events Center",
       "categories": [
         "輔具"
       ],
@@ -417,7 +417,7 @@
       "lastChecked": "2026-12-10"
     }
   ],
-  "lastAttempted": "2026-12-10T11:27:35.745000+08:00",
+  "lastAttempted": "2026-12-10T13:26:53.105602+08:00",
   "sourceReports": [
     {
       "source": "atlife",
@@ -530,8 +530,8 @@
     {
       "source": "healthcare-week",
       "name": "澳洲醫療照護展",
-      "status": "success",
-      "message": "辨識 1 筆，新增 1 筆"
+      "status": "failed",
+      "message": "無法確認擷取權限"
     },
     {
       "source": "eldercare",
