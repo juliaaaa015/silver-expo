@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-10T11:04:24.298892+08:00",
-  "updateStatus": "共檢查 21 個來源，成功 12 個，未確認或失敗 9 個，新增 3 筆展覽。",
+  "lastUpdated": "2026-12-10T11:27:35.745000+08:00",
+  "updateStatus": "共檢查 21 個來源，成功 13 個，未確認或失敗 8 個，新增 1 筆展覽。",
   "exhibitions": [
     {
       "id": "abilities-expo-los-angeles-2027",
@@ -37,6 +37,25 @@
       "registrationUrl": "",
       "description": "",
       "sourceUrl": "https://www.medicalfair-india.com/",
+      "lastChecked": "2026-12-10"
+    },
+    {
+      "id": "healthcare-week-2027",
+      "titleZh": "2027 澳洲醫療照護展",
+      "titleEn": "Australian Healthcare Week 2027",
+      "country": "澳洲",
+      "city": "",
+      "venue": "",
+      "categories": [
+        "智慧醫療",
+        "長照"
+      ],
+      "startDate": "2027-03-17",
+      "endDate": "2027-03-18",
+      "url": "https://www.australianhealthcareweek.com/events-austhealthweek",
+      "registrationUrl": "",
+      "description": "",
+      "sourceUrl": "https://www.australianhealthcareweek.com/events-austhealthweek",
       "lastChecked": "2026-12-10"
     },
     {
@@ -132,24 +151,6 @@
       "registrationUrl": "https://www.chanchao.com.tw/ATLife/visitor.asp",
       "description": "展示生活輔具、長期照護服務、智慧照護科技及高齡生活相關產品。",
       "sourceUrl": "https://www.chanchao.com.tw/ATLife/",
-      "lastChecked": "2026-12-10"
-    },
-    {
-      "id": "santexpo-1bc24d2139c1-2027",
-      "titleZh": "Santexpo Mai 2027",
-      "titleEn": "",
-      "country": "法國",
-      "city": "",
-      "venue": "",
-      "categories": [
-        "智慧醫療"
-      ],
-      "startDate": "2027-05-25",
-      "endDate": "2027-05-27",
-      "url": "https://www.santexpo.com/en/content/informations-pratiques",
-      "registrationUrl": "",
-      "description": "",
-      "sourceUrl": "https://www.santexpo.com/en/content/informations-pratiques",
       "lastChecked": "2026-12-10"
     },
     {
@@ -416,7 +417,7 @@
       "lastChecked": "2026-12-10"
     }
   ],
-  "lastAttempted": "2026-12-10T11:04:24.298892+08:00",
+  "lastAttempted": "2026-12-10T11:27:35.745000+08:00",
   "sourceReports": [
     {
       "source": "atlife",
@@ -518,19 +519,19 @@
       "source": "expomed",
       "name": "土耳其國際醫療展",
       "status": "success",
-      "message": "辨識 1 筆，新增 1 筆"
+      "message": "辨識 1 筆，新增 0 筆"
     },
     {
       "source": "santexpo",
       "name": "法國健康醫療展",
       "status": "success",
-      "message": "辨識 2 筆，新增 2 筆"
+      "message": "辨識 2 筆，新增 0 筆"
     },
     {
       "source": "healthcare-week",
       "name": "澳洲醫療照護展",
-      "status": "failed",
-      "message": "無法確認擷取權限"
+      "status": "success",
+      "message": "辨識 1 筆，新增 1 筆"
     },
     {
       "source": "eldercare",
