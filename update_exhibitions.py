@@ -925,6 +925,82 @@ def track_multi_city(items, source, page, page_url):
 
 
 
+def find_registration(page, page_url, start, end):
+
+    candidates = set()
+    year = start[:4]
+
+    for href, label in page.links:
+
+        target = urljoin(page_url, href)
+        parsed = urlsplit(target)
+
+        if parsed.scheme != "https":
+            continue
+
+        if parsed.netloc != urlsplit(page_url).netloc:
+            continue
+
+        text = normalize(label).lower()
+
+        if not re.search(
+            r"visitor registration|register now|"
+            r"register to visit|參觀報名|參觀登記|"
+            r"来場登録",
+            text
+        ):
+            continue
+
+        if re.search(
+            r"exhibitor|sponsor|closed|coming soon|"
+            r"參展|尚未開放",
+            text
+        ):
+            continue
+
+        years = set(re.findall(
+            r"20\d{2}", target + " " + text
+        ))
+
+        if years != {year}:
+            continue
+
+        candidates.add(target)
+
+
+    if len(candidates) == 1:
+        target = next(iter(candidates))
+
+        try:
+            reg_page, final_url = fetch_page(target)
+
+            if urlsplit(final_url).netloc != urlsplit(page_url).netloc:
+                return ""
+
+            content = reg_page.text.casefold()
+
+            if re.search(
+                r"registration closed|registration opens soon|"
+                r"registration not yet open|coming soon|"
+                r"報名截止|尚未開放|受付終了",
+                content
+            ):
+                return ""
+
+            if start[:4] not in content:
+                return ""
+
+            print(f"確認報名候選網址：{final_url}")
+            return final_url
+
+        except Exception as error:
+            print(f"報名頁面無法確認：{error}")
+
+    return ""
+
+
+
+
 def track_dates(items, source, page, page_url):
 
     key, title, country, url, categories = source
@@ -992,6 +1068,16 @@ def track_dates(items, source, page, page_url):
         start, end = next(iter(candidates))
         event_id = f"{key}-{year}"
 
+        registration = ""
+
+        if (
+            len(groups) == 1
+            and current_page == url.rstrip("/")
+        ):
+            registration = find_registration(
+                page, page_url, start, end
+            )
+
         city = ""
         venue = ""
 
@@ -1027,7 +1113,12 @@ def track_dates(items, source, page, page_url):
                 if not old.get("venue") and venue:
                     old["venue"] = venue
 
+                
+                if registration:
+                    old["registrationUrl"] = registration
+
                 old["lastChecked"] = TODAY
+
 
                 confirmed += 1
 
@@ -1062,7 +1153,8 @@ def track_dates(items, source, page, page_url):
             "startDate": start,
             "endDate": end,
             "url": url,
-            "registrationUrl": "",
+            
+            "registrationUrl": registration,
             "description": "",
             "sourceUrl": page_url,
             "lastChecked": TODAY
