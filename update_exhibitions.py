@@ -1,5 +1,5 @@
 
-# Silver Expo 2.0
+# Silver Expo 2.1
 # 銀髮展覽資訊自動蒐集系統
 
 import json
@@ -143,6 +143,7 @@ KEYWORDS = {
 ROBOTS = {}
 MAX_PAGES = 3
 
+
 # ==========================
 # 網頁解析
 # ==========================
@@ -250,6 +251,7 @@ def robots_for(url):
 
         with urlopen(request, timeout=10) as response:
             content = response.read(500000)
+
             parser.parse(
                 content.decode(
                     "utf-8", errors="replace"
@@ -349,6 +351,7 @@ def make_date(y, m, d):
         return date(
             int(y), int(m), int(d)
         ).isoformat()
+
     except (ValueError, TypeError):
         return ""
 
@@ -368,7 +371,6 @@ def valid_range(start, end):
         return False
 
 
-
 def extract_dates(text):
 
     text = normalize(text)
@@ -386,7 +388,6 @@ def extract_dates(text):
     )
 
     text = normalize(text)
-
 
     results = set()
     sep = r"(?:-|–|—|~|至|到|to|bis)"
@@ -413,6 +414,7 @@ def extract_dates(text):
     )
 
     for match in re.finditer(pattern, text):
+
         y, m1, d1, y2, m2, d2 = match.groups()
 
         if not y2 or y == y2:
@@ -432,6 +434,7 @@ def extract_dates(text):
     )
 
     for match in re.finditer(pattern, text, re.I):
+
         m1, d1, m2, d2, y = match.groups()
 
         add(
@@ -446,9 +449,13 @@ def extract_dates(text):
     )
 
     for match in re.finditer(pattern, text, re.I):
+
         d1, d2, m, y = match.groups()
-        add(y, MONTHS[m.lower()], d1,
-            MONTHS[m.lower()], d2)
+
+        add(
+            y, MONTHS[m.lower()], d1,
+            MONTHS[m.lower()], d2
+        )
 
     return sorted(results)
 
@@ -584,6 +591,7 @@ def structured_events(page, source, page_url):
                 candidate = offers.get("url", "")
 
                 if isinstance(candidate, str) and candidate:
+
                     candidate = urljoin(page_url, candidate)
 
                     if urlsplit(candidate).scheme == "https":
@@ -726,14 +734,11 @@ def deduplicate_events(items):
     return result
 
 
-
-
 def merge_event(items, event):
 
     for old in items:
 
         same_id = old["id"] == event["id"]
-
 
         same_event = (
             name_key(old) == name_key(event)
@@ -747,10 +752,7 @@ def merge_event(items, event):
             )
         )
 
-
         if same_id or same_event:
-
-            # 日期有衝突時不直接覆蓋
 
             if (
                 old.get("startDate") != event["startDate"]
@@ -762,7 +764,6 @@ def merge_event(items, event):
             for field in (
                 "city", "venue", "registrationUrl",
                 "description", "titleEn"
-
             ):
                 if not old.get(field) and event.get(field):
                     old[field] = event[field]
@@ -772,14 +773,13 @@ def merge_event(items, event):
             return 0
 
     items.append(event)
+
     return 1
 
 
 # ==========================
-# 固定展覽展期追蹤
+# 多城市展覽追蹤
 # ==========================
-
-
 
 def track_multi_city(items, source, page, page_url):
 
@@ -841,6 +841,7 @@ def track_multi_city(items, source, page, page_url):
         groups = {}
 
         for start, end in candidates:
+
             groups.setdefault(start[:4], set()).add(
                 (start, end)
             )
@@ -875,16 +876,19 @@ def track_multi_city(items, source, page, page_url):
             candidate = venues.get(slug, "")
 
             if candidate:
+
                 for match in re.finditer(pattern, text, re.I):
+
                     if (start, end) not in extract_dates(match.group(1)):
                         continue
 
-                    context = text[match.start():match.end() + 100]
+                    context = text[
+                        match.start():match.end() + 100
+                    ]
 
                     if candidate.lower() in context.lower():
                         venue = candidate
                         break
-
 
             event = {
                 "id": f"{key}-{slug}-{year}",
@@ -904,8 +908,10 @@ def track_multi_city(items, source, page, page_url):
             }
 
             old = next(
-                (item for item in items
-                 if item["id"] == event["id"]),
+                (
+                    item for item in items
+                    if item["id"] == event["id"]
+                ),
                 None
             )
 
@@ -924,23 +930,25 @@ def track_multi_city(items, source, page, page_url):
     return added, confirmed
 
 
+# ==========================
+# 報名網址辨識及診斷
+# ==========================
 
 def find_registration(page, page_url, start, end):
 
     candidates = set()
     year = start[:4]
 
+    print(f"報名診斷：{page_url}")
+    print(f"目標年度：{year}")
+    print(f"頁面連結總數：{len(page.links)}")
+
+    matched_labels = 0
+
     for href, label in page.links:
 
         target = urljoin(page_url, href)
         parsed = urlsplit(target)
-
-        if parsed.scheme != "https":
-            continue
-
-        if parsed.netloc != urlsplit(page_url).netloc:
-            continue
-
         text = normalize(label).lower()
 
         if not re.search(
@@ -951,11 +959,25 @@ def find_registration(page, page_url, start, end):
         ):
             continue
 
+        matched_labels += 1
+
+        print(f"報名候選文字：{label}")
+        print(f"報名候選網域：{parsed.netloc}")
+
+        if parsed.scheme != "https":
+            print("報名排除原因：非 HTTPS")
+            continue
+
+        if parsed.netloc != urlsplit(page_url).netloc:
+            print("報名排除原因：不同網域")
+            continue
+
         if re.search(
             r"exhibitor|sponsor|closed|coming soon|"
             r"參展|尚未開放",
             text
         ):
+            print("報名排除原因：不適用的報名類型")
             continue
 
         years = set(re.findall(
@@ -963,49 +985,75 @@ def find_registration(page, page_url, start, end):
         ))
 
         if years != {year}:
+
+            if not years:
+                print("報名排除原因：連結未標示年度")
+            else:
+                print(f"報名排除原因：年度不符 {years}")
+
             continue
 
         candidates.add(target)
 
+    print(f"符合報名文字的連結數量：{matched_labels}")
+    print(f"報名候選數量：{len(candidates)}")
 
-    if len(candidates) == 1:
-        target = next(iter(candidates))
+    if not candidates:
+        print("報名診斷結果：沒有符合條件的候選連結")
+        return ""
 
-        try:
-            reg_page, final_url = fetch_page(target)
+    if len(candidates) > 1:
+        print("報名診斷結果：存在多個候選連結")
+        return ""
 
-            if urlsplit(final_url).netloc != urlsplit(page_url).netloc:
-                return ""
+    target = next(iter(candidates))
 
-            content = reg_page.text.casefold()
+    try:
 
-            if re.search(
-                r"registration closed|registration opens soon|"
-                r"registration not yet open|coming soon|"
-                r"報名截止|尚未開放|受付終了",
-                content
-            ):
-                return ""
+        reg_page, final_url = fetch_page(target)
 
-            if start[:4] not in content:
-                return ""
+        if urlsplit(final_url).netloc != urlsplit(page_url).netloc:
+            print("報名排除原因：轉址網域不符")
+            return ""
 
-            print(f"確認報名候選網址：{final_url}")
-            return final_url
+        content = reg_page.text.casefold()
 
-        except Exception as error:
-            print(f"報名頁面無法確認：{error}")
+        if re.search(
+            r"registration closed|registration opens soon|"
+            r"registration not yet open|coming soon|"
+            r"報名截止|尚未開放|受付終了",
+            content
+        ):
+            print("報名排除原因：尚未開放或已截止")
+            return ""
+
+        if start[:4] not in content:
+            print("報名排除原因：頁面年度不符")
+            return ""
+
+        print(f"確認報名候選網址：{final_url}")
+
+        return final_url
+
+    except Exception as error:
+
+        print(f"報名頁面無法確認：{error}")
 
     return ""
 
 
-
+# ==========================
+# 單一展覽追蹤
+# ==========================
 
 def track_dates(items, source, page, page_url):
 
     key, title, country, url, categories = source
 
     if key in ("abilities-expo", "medical-fair-india"):
+
+        print("報名診斷略過：多城市展覽尚未啟用報名辨識")
+
         return track_multi_city(
             items, source, page, page_url
         )
@@ -1023,7 +1071,6 @@ def track_dates(items, source, page, page_url):
         "healthcare-week": ("雪梨", "ICC Sydney")
     }
 
-
     trusted_pages = {
         "https://dmea.de/en/trade-fair/plan-your-visit/opening-hours": "DMEA",
         "https://www.rehacare.com": "REHACARE",
@@ -1032,7 +1079,6 @@ def track_dates(items, source, page, page_url):
         "https://www.careshow.co.uk": "Care Show",
         "https://www.medicalfair-asia.com": "MEDICAL FAIR ASIA",
         "https://www.medicalfair-thailand.com": "MEDICAL FAIR THAILAND",
-
         "https://www.australianhealthcareweek.com/events-austhealthweek": "Australian Healthcare Week",
         "https://hcr.or.jp/en/exhibitors": "H.C.R.",
         "https://expomedistanbul.com/en/Home/about-the-fair": "Expomed Eurasia",
@@ -1052,6 +1098,7 @@ def track_dates(items, source, page, page_url):
     for start, end in dates:
 
         if end >= TODAY:
+
             groups.setdefault(
                 start[:4], set()
             ).add((start, end))
@@ -1059,13 +1106,20 @@ def track_dates(items, source, page, page_url):
     added = 0
     confirmed = 0
 
+    if not groups:
+        print("報名診斷略過：未取得有效展期")
+
     for year, candidates in groups.items():
 
         if len(candidates) != 1:
+
             print(f"{year} 有多組展期，暫不新增")
+            print("報名診斷略過：展期不唯一")
+
             continue
 
         start, end = next(iter(candidates))
+
         event_id = f"{key}-{year}"
 
         registration = ""
@@ -1074,9 +1128,18 @@ def track_dates(items, source, page, page_url):
             len(groups) == 1
             and current_page == url.rstrip("/")
         ):
+
             registration = find_registration(
                 page, page_url, start, end
             )
+
+        elif len(groups) != 1:
+
+            print("報名診斷略過：同時存在多年度展期")
+
+        else:
+
+            print("報名診斷略過：非指定主要來源頁面")
 
         city = ""
         venue = ""
@@ -1091,12 +1154,15 @@ def track_dates(items, source, page, page_url):
             and current_page == url.rstrip("/")
             and candidate_venue.casefold() in page.text.casefold()
         ):
+
             city = candidate_city
             venue = candidate_venue
 
         old = next(
-            (item for item in items
-             if item["id"] == event_id),
+            (
+                item for item in items
+                if item["id"] == event_id
+            ),
             None
         )
 
@@ -1106,23 +1172,27 @@ def track_dates(items, source, page, page_url):
                 old.get("startDate") == start
                 and old.get("endDate") == end
             ):
-                
+
                 if not old.get("city") and city:
                     old["city"] = city
 
                 if not old.get("venue") and venue:
                     old["venue"] = venue
 
-                
                 if registration:
+
                     old["registrationUrl"] = registration
 
-                old["lastChecked"] = TODAY
+                    print(
+                        f"更新報名候選網址：{event_id}"
+                    )
 
+                old["lastChecked"] = TODAY
 
                 confirmed += 1
 
             else:
+
                 print(
                     f"{event_id} 日期不同，"
                     "暫不覆蓋既有資料"
@@ -1131,11 +1201,15 @@ def track_dates(items, source, page, page_url):
             continue
 
         if current_page not in trusted_pages:
+
             print("此頁面尚未開放自動新增")
+
             continue
 
         if len(groups) != 1 and key != "dmea":
+
             print("存在多年度候選展期，暫不新增")
+
             continue
 
         english_title = trusted_pages[current_page]
@@ -1145,15 +1219,12 @@ def track_dates(items, source, page, page_url):
             "titleZh": f"{year} {title}",
             "titleEn": f"{english_title} {year}",
             "country": country,
-
             "city": city,
             "venue": venue,
-
             "categories": categories,
             "startDate": start,
             "endDate": end,
             "url": url,
-            
             "registrationUrl": registration,
             "description": "",
             "sourceUrl": page_url,
@@ -1174,11 +1245,16 @@ def track_dates(items, source, page, page_url):
 
 def main():
 
+    print("Silver Expo 2.1 自動更新開始")
+    print(f"執行時間：{NOW.isoformat()}")
+
     data = json.loads(
         DATA_FILE.read_text(encoding="utf-8")
     )
 
     items = data["exhibitions"]
+
+    original_count = len(items)
 
     added = 0
     success = 0
@@ -1203,9 +1279,11 @@ def main():
             for link in discover_links(page, final_url):
 
                 try:
+
                     pages.append(fetch_page(link))
 
                 except Exception as error:
+
                     print(f"子頁面略過：{error}")
 
             for current, current_url in pages:
@@ -1213,28 +1291,36 @@ def main():
                 for event in structured_events(
                     current, source, current_url
                 ):
+
                     source_added += merge_event(
                         items, event
                     )
+
                     matched += 1
 
             for current, current_url in pages:
+
                 count, confirmed = track_dates(
                     items, source, current, current_url
                 )
 
                 source_added += count
                 matched += confirmed
+
             added += source_added
 
             if matched:
+
                 success += 1
                 status = "success"
+
                 message = (
                     f"辨識 {matched} 筆，"
                     f"新增 {source_added} 筆"
                 )
+
             else:
+
                 failed += 1
                 status = "unconfirmed"
                 message = "未取得可確認的展期資料"
@@ -1253,7 +1339,13 @@ def main():
         })
 
         print(message)
+
+    # 合併重複資料
+
+    before_dedup = len(items)
+
     items = deduplicate_events(items)
+
     unique = {
         item["id"]: item
         for item in items
@@ -1263,6 +1355,23 @@ def main():
         unique.values(),
         key=lambda item:
             item.get("startDate") or "9999"
+    )
+
+    final_count = len(data["exhibitions"])
+
+    registration_count = sum(
+        1 for item in data["exhibitions"]
+        if item.get("registrationUrl")
+    )
+
+    venue_count = sum(
+        1 for item in data["exhibitions"]
+        if item.get("venue")
+    )
+
+    city_count = sum(
+        1 for item in data["exhibitions"]
+        if item.get("city")
     )
 
     data["lastAttempted"] = NOW.isoformat()
@@ -1279,6 +1388,8 @@ def main():
         f"新增 {added} 筆展覽。"
     )
 
+    # 安全儲存資料
+
     temp = DATA_FILE.with_suffix(".tmp")
 
     temp.write_text(
@@ -1292,7 +1403,30 @@ def main():
 
     temp.replace(DATA_FILE)
 
-    print("\n" + data["updateStatus"])
+    # 執行結果摘要
+
+    print("\n==========================")
+    print("Silver Expo 2.1 更新摘要")
+    print("==========================")
+
+    print(f"原本展覽數量：{original_count}")
+    print(f"目前展覽數量：{final_count}")
+    print(f"合併重複資料：{before_dedup - final_count}")
+
+    print(f"已有城市資訊：{city_count} 筆")
+    print(f"已有場館資訊：{venue_count} 筆")
+    print(f"已有報名網址：{registration_count} 筆")
+
+    if SOURCES:
+
+        rate = success / len(SOURCES) * 100
+
+        print(f"蒐集成功率：{rate:.1f}%")
+
+    print(data["updateStatus"])
+
+    print("==========================")
+    print("Silver Expo 2.1 更新結束")
 
 
 if __name__ == "__main__":
