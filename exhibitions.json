@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-10T18:09:33.307918+08:00",
-  "updateStatus": "共檢查 21 個來源，成功 13 個，未確認或失敗 8 個，新增 0 筆展覽。",
+  "lastUpdated": "2026-12-10T18:19:50.216346+08:00",
+  "updateStatus": "共檢查 21 個來源，成功 12 個，未確認或失敗 9 個，新增 0 筆展覽。",
   "exhibitions": [
     {
       "id": "abilities-expo-los-angeles-2027",
@@ -417,7 +417,7 @@
       "lastChecked": "2026-12-10"
     }
   ],
-  "lastAttempted": "2026-12-10T18:09:33.307918+08:00",
+  "lastAttempted": "2026-12-10T18:19:50.216346+08:00",
   "sourceReports": [
     {
       "source": "atlife",
@@ -530,8 +530,8 @@
     {
       "source": "healthcare-week",
       "name": "澳洲醫療照護展",
-      "status": "success",
-      "message": "辨識 1 筆，新增 0 筆"
+      "status": "failed",
+      "message": "無法確認擷取權限"
     },
     {
       "source": "eldercare",
