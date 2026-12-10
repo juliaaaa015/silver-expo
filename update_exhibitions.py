@@ -673,7 +673,59 @@ def name_key(item):
     name = normalize(name).lower()
     name = re.sub(r"20\d{2}", "", name)
 
+    name = re.sub(
+        r"\b(?:mai|may)\b",
+        "", name
+    )
+
     return re.sub(r"[\W_]+", "", name)
+
+
+def deduplicate_events(items):
+
+    result = []
+
+    for event in items:
+
+        duplicate = next(
+            (
+                old for old in result
+                if name_key(old) == name_key(event)
+                and old.get("country") == event.get("country")
+                and old.get("startDate") == event.get("startDate")
+                and old.get("endDate") == event.get("endDate")
+                and old.get("city", "") == event.get("city", "")
+            ),
+            None
+        )
+
+        if duplicate is None:
+            result.append(event)
+            continue
+
+        if event.get("titleEn") and not duplicate.get("titleEn"):
+            keep, extra = event, duplicate
+            result[result.index(duplicate)] = keep
+        else:
+            keep, extra = duplicate, event
+
+        keep["categories"] = list(dict.fromkeys(
+            keep.get("categories", []) +
+            extra.get("categories", [])
+        ))
+
+        for field in (
+            "city", "venue", "registrationUrl",
+            "description", "titleEn"
+        ):
+            if not keep.get(field) and extra.get(field):
+                keep[field] = extra[field]
+
+        print(f"合併重複展覽：{keep.get('titleZh')}")
+
+    return result
+
+
 
 
 def merge_event(items, event):
@@ -1033,7 +1085,7 @@ def main():
         })
 
         print(message)
-
+    items = deduplicate_events(items)
     unique = {
         item["id"]: item
         for item in items
