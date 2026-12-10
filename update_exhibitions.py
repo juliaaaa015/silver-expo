@@ -934,6 +934,20 @@ def track_dates(items, source, page, page_url):
             items, source, page, page_url
         )
 
+    locations = {
+        "atlife": ("台北", "Taipei Nangang Exhibition Center"),
+        "dmea": ("柏林", "Messe Berlin"),
+        "rehacare": ("杜塞道夫", "Messe Düsseldorf"),
+        "medica": ("杜塞道夫", "Messe Düsseldorf"),
+        "care-show": ("伯明罕", "NEC Birmingham"),
+        "medical-fair-asia": ("新加坡", "Marina Bay Sands"),
+        "medical-fair-thailand": ("曼谷", "BITEC"),
+        "expomed": ("伊斯坦堡", "Tüyap"),
+        "santexpo": ("巴黎", "Paris Expo Porte de Versailles"),
+        "healthcare-week": ("雪梨", "ICC Sydney")
+    }
+
+
     trusted_pages = {
         "https://dmea.de/en/trade-fair/plan-your-visit/opening-hours": "DMEA",
         "https://www.rehacare.com": "REHACARE",
@@ -978,6 +992,22 @@ def track_dates(items, source, page, page_url):
         start, end = next(iter(candidates))
         event_id = f"{key}-{year}"
 
+        city = ""
+        venue = ""
+
+        candidate_city, candidate_venue = locations.get(
+            key, ("", "")
+        )
+
+        if (
+            candidate_venue
+            and len(groups) == 1
+            and current_page == url.rstrip("/")
+            and candidate_venue.casefold() in page.text.casefold()
+        ):
+            city = candidate_city
+            venue = candidate_venue
+
         old = next(
             (item for item in items
              if item["id"] == event_id),
@@ -990,7 +1020,15 @@ def track_dates(items, source, page, page_url):
                 old.get("startDate") == start
                 and old.get("endDate") == end
             ):
+                
+                if not old.get("city") and city:
+                    old["city"] = city
+
+                if not old.get("venue") and venue:
+                    old["venue"] = venue
+
                 old["lastChecked"] = TODAY
+
                 confirmed += 1
 
             else:
@@ -1016,8 +1054,10 @@ def track_dates(items, source, page, page_url):
             "titleZh": f"{year} {title}",
             "titleEn": f"{english_title} {year}",
             "country": country,
-            "city": "",
-            "venue": "",
+
+            "city": city,
+            "venue": venue,
+
             "categories": categories,
             "startDate": start,
             "endDate": end,
