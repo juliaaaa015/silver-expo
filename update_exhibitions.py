@@ -734,12 +734,19 @@ def merge_event(items, event):
 
         same_id = old["id"] == event["id"]
 
+
         same_event = (
             name_key(old) == name_key(event)
             and old.get("country") == event.get("country")
             and old.get("startDate") == event.get("startDate")
             and old.get("endDate") == event.get("endDate")
+            and (
+                not old.get("city")
+                or not event.get("city")
+                or old.get("city") == event.get("city")
+            )
         )
+
 
         if same_id or same_event:
 
@@ -753,7 +760,9 @@ def merge_event(items, event):
                 return 0
 
             for field in (
-                "city", "venue", "registrationUrl"
+                "city", "venue", "registrationUrl",
+                "description", "titleEn"
+
             ):
                 if not old.get(field) and event.get(field):
                     old[field] = event[field]
@@ -850,13 +859,40 @@ def track_multi_city(items, source, page, page_url):
                 else "Medical Fair India"
             )
 
+            venue = ""
+
+            venues = {
+                "los-angeles": "Long Beach Convention Center",
+                "new-york": "New Jersey Convention Center",
+                "chicago": "Renaissance Schaumburg Convention Center",
+                "houston": "NRG Center",
+                "phoenix": "WestWorld of Scottsdale",
+                "orlando": "OHP Events Center",
+                "new-delhi": "Bharat Mandapam",
+                "mumbai": "Bombay Exhibition Center"
+            }
+
+            candidate = venues.get(slug, "")
+
+            if candidate:
+                for match in re.finditer(pattern, text, re.I):
+                    if (start, end) not in extract_dates(match.group(1)):
+                        continue
+
+                    context = text[match.start():match.end() + 100]
+
+                    if candidate.lower() in context.lower():
+                        venue = candidate
+                        break
+
+
             event = {
                 "id": f"{key}-{slug}-{year}",
                 "titleZh": f"{year} {title}－{city}站",
                 "titleEn": f"{english_title} {city_en} {year}",
                 "country": country,
                 "city": city,
-                "venue": "",
+                "venue": venue,
                 "categories": categories,
                 "startDate": start,
                 "endDate": end,
