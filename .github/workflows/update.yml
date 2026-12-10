@@ -29,6 +29,29 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: 安裝 Playwright
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install playwright
+
+      - name: 安裝 Chromium 瀏覽器
+        run: |
+          python -m playwright install --with-deps chromium
+
+      - name: 檢查瀏覽器環境
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+
+          with sync_playwright() as p:
+              browser = p.chromium.launch(headless=True)
+              page = browser.new_page()
+              page.set_content("<title>Silver Expo 2.2</title>")
+              assert page.title() == "Silver Expo 2.2"
+              print("Chromium 瀏覽器啟動成功")
+              browser.close()
+          PY
+
       - name: 檢查 Python 語法
         run: python -m py_compile update_exhibitions.py
 
