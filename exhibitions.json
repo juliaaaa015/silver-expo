@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-10T18:24:29.267943+08:00",
+  "lastUpdated": "2026-12-10T21:08:51.118711+08:00",
   "updateStatus": "共檢查 21 個來源，成功 12 個，未確認或失敗 9 個，新增 0 筆展覽。",
   "exhibitions": [
     {
@@ -417,7 +417,7 @@
       "lastChecked": "2026-12-10"
     }
   ],
-  "lastAttempted": "2026-12-10T18:24:29.267943+08:00",
+  "lastAttempted": "2026-12-10T21:08:51.118711+08:00",
   "sourceReports": [
     {
       "source": "atlife",
