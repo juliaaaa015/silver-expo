@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-10T13:26:53.105602+08:00",
-  "updateStatus": "共檢查 21 個來源，成功 12 個，未確認或失敗 9 個，新增 0 筆展覽。",
+  "lastUpdated": "2026-12-10T13:54:17.626938+08:00",
+  "updateStatus": "共檢查 21 個來源，成功 13 個，未確認或失敗 8 個，新增 0 筆展覽。",
   "exhibitions": [
     {
       "id": "abilities-expo-los-angeles-2027",
@@ -44,8 +44,8 @@
       "titleZh": "2027 澳洲醫療照護展",
       "titleEn": "Australian Healthcare Week 2027",
       "country": "澳洲",
-      "city": "",
-      "venue": "",
+      "city": "雪梨",
+      "venue": "ICC Sydney",
       "categories": [
         "智慧醫療",
         "長照"
@@ -101,8 +101,8 @@
       "titleZh": "2027 土耳其國際醫療展",
       "titleEn": "Expomed Eurasia 2027",
       "country": "土耳其",
-      "city": "",
-      "venue": "",
+      "city": "伊斯坦堡",
+      "venue": "Tüyap",
       "categories": [
         "輔具",
         "智慧醫療"
@@ -158,8 +158,8 @@
       "titleZh": "2027 法國健康醫療展",
       "titleEn": "SantExpo 2027",
       "country": "法國",
-      "city": "",
-      "venue": "",
+      "city": "巴黎",
+      "venue": "Paris Expo Porte de Versailles",
       "categories": [
         "智慧醫療",
         "長照"
@@ -252,8 +252,8 @@
       "titleZh": "2027 泰國國際醫療展",
       "titleEn": "MEDICAL FAIR THAILAND 2027",
       "country": "泰國",
-      "city": "",
-      "venue": "",
+      "city": "曼谷",
+      "venue": "BITEC",
       "categories": [
         "輔具",
         "智慧醫療"
@@ -289,8 +289,8 @@
       "titleZh": "2027 德國復健照護展",
       "titleEn": "REHACARE 2027",
       "country": "德國",
-      "city": "",
-      "venue": "",
+      "city": "杜塞道夫",
+      "venue": "Messe Düsseldorf",
       "categories": [
         "輔具",
         "長照"
@@ -308,8 +308,8 @@
       "titleZh": "2027 英國照護展",
       "titleEn": "Care Show 2027",
       "country": "英國",
-      "city": "",
-      "venue": "",
+      "city": "伯明罕",
+      "venue": "NEC Birmingham",
       "categories": [
         "長照",
         "輔具"
@@ -364,8 +364,8 @@
       "titleZh": "2027 德國國際醫療展",
       "titleEn": "MEDICA 2027",
       "country": "德國",
-      "city": "",
-      "venue": "",
+      "city": "杜塞道夫",
+      "venue": "Messe Düsseldorf",
       "categories": [
         "智慧醫療",
         "輔具"
@@ -402,8 +402,8 @@
       "titleZh": "2028 亞洲國際醫療展",
       "titleEn": "MEDICAL FAIR ASIA 2028",
       "country": "新加坡",
-      "city": "",
-      "venue": "",
+      "city": "新加坡",
+      "venue": "Marina Bay Sands",
       "categories": [
         "輔具",
         "智慧醫療"
@@ -417,7 +417,7 @@
       "lastChecked": "2026-12-10"
     }
   ],
-  "lastAttempted": "2026-12-10T13:26:53.105602+08:00",
+  "lastAttempted": "2026-12-10T13:54:17.626938+08:00",
   "sourceReports": [
     {
       "source": "atlife",
@@ -530,8 +530,8 @@
     {
       "source": "healthcare-week",
       "name": "澳洲醫療照護展",
-      "status": "failed",
-      "message": "無法確認擷取權限"
+      "status": "success",
+      "message": "辨識 1 筆，新增 0 筆"
     },
     {
       "source": "eldercare",
