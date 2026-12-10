@@ -854,7 +854,8 @@ def track_dates(items, source, page, page_url):
         "https://www.careshow.co.uk": "Care Show",
         "https://www.medicalfair-asia.com": "MEDICAL FAIR ASIA",
         "https://www.medicalfair-thailand.com": "MEDICAL FAIR THAILAND",
-        "https://www.australianhealthcareweek.com/events-austhealthweek": "Australian Healthcare Week"
+
+        "https://www.australianhealthcareweek.com/events-austhealthweek": "Australian Healthcare Week",
         "https://hcr.or.jp/en/exhibitors": "H.C.R.",
         "https://expomedistanbul.com/en/Home/about-the-fair": "Expomed Eurasia",
         "https://www.santexpo.com/en/content/informations-pratiques": "SantExpo"
