@@ -1429,5 +1429,214 @@ def main():
     print("Silver Expo 2.1 更新結束")
 
 
+# ==========================
+# Silver Expo 2.2 第一階段升級
+# ==========================
+
+AGENT = "SilverExpoStudentProject/2.2"
+
+SOURCE_UPDATES = {
+    "hcr": "https://hcr.or.jp/en/",
+    "kimes": "https://www.kimes.kr/en/about/overview",
+    "eldercare": "https://caretex.jp/eng/info/showinfo_eng",
+    "healthcare-expo-taiwan": "https://expo.taiwan-healthcare.org/zh//"
+}
+
+SOURCES = [
+    (
+        key,
+        title,
+        country,
+        SOURCE_UPDATES.get(key, url),
+        categories
+    )
+    for key, title, country, url, categories in SOURCES
+]
+
+# 保留原有日期辨識功能
+
+original_extract_dates = extract_dates
+
+
+def extract_dates(text):
+
+    results = set(original_extract_dates(text))
+
+    text = normalize(text)
+
+    # 移除日期中間的星期標示
+
+    text = re.sub(
+        r"\((?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*\)",
+        "",
+        text,
+        flags=re.I
+    )
+
+    text = re.sub(
+        r"\([月火水木金土日一二三四五六]\)",
+        "",
+        text
+    )
+
+    text = normalize(text)
+
+    results.update(original_extract_dates(text))
+
+    months = "|".join(
+        sorted(MONTHS, key=len, reverse=True)
+    )
+
+    separator = r"(?:-|–|—|~|〜|～|至|到|to|bis)"
+
+    def add(year, month1, day1, month2, day2):
+
+        start = make_date(year, month1, day1)
+        end = make_date(year, month2, day2)
+
+        if valid_range(start, end):
+            results.add((start, end))
+
+    # 月 日－日, 年
+
+    pattern = (
+        rf"\b({months})\.?\s+"
+        r"(\d{1,2})\s*"
+        + separator +
+        rf"\s*(?:({months})\.?\s+)?"
+        r"(\d{1,2})\s*,?\s*(20\d{2})\b"
+    )
+
+    for match in re.finditer(pattern, text, re.I):
+
+        m1, d1, m2, d2, year = match.groups()
+
+        add(
+            year,
+            MONTHS[m1.lower()],
+            d1,
+            MONTHS[(m2 or m1).lower()],
+            d2
+        )
+
+    # 年 月 日－日
+
+    pattern = (
+        r"(20\d{2})\s*[年./-]\s*"
+        r"(\d{1,2})\s*[月./-]\s*"
+        r"(\d{1,2})\s*日?\s*"
+        + separator +
+        r"\s*(?:(\d{1,2})\s*[月./-]\s*)?"
+        r"(\d{1,2})\s*日?(?![\d./])"
+    )
+
+    for match in re.finditer(pattern, text):
+
+        year, m1, d1, m2, d2 = match.groups()
+
+        add(year, m1, d1, m2 or m1, d2)
+
+    return sorted(results)
+
+
+# 加強官方展覽子頁面的尋找
+
+original_discover_links = discover_links
+
+
+def discover_links(page, page_url):
+
+    found = original_discover_links(page, page_url)
+
+    keywords = [
+        "event overview",
+        "show info",
+        "exhibition overview",
+        "dates and venue",
+        "facts and figures",
+        "save the date",
+        "開催概要",
+        "開催情報",
+        "展會資訊",
+        "展覽資訊",
+        "展覽概要",
+        "展覽時間"
+    ]
+
+    host = urlsplit(page_url).hostname
+
+    for href, label in page.links:
+
+        target = urljoin(page_url, href)
+        parsed = urlsplit(target)
+
+        if parsed.scheme != "https":
+            continue
+
+        if parsed.hostname != host:
+            continue
+
+        if parsed.fragment or parsed.query:
+            continue
+
+        if target.rstrip("/") == page_url.rstrip("/"):
+            continue
+
+        if re.search(
+            r"\.(pdf|jpg|png|zip|docx)$",
+            parsed.path,
+            re.I
+        ):
+            continue
+
+        if any(
+            word in normalize(label).lower()
+            for word in keywords
+        ):
+
+            if target not in found:
+                found.append(target)
+
+    return found[:4]
+
+
+# 新增網頁擷取診斷
+
+original_fetch_page = fetch_page
+
+
+def fetch_page(url):
+
+    page, final_url = original_fetch_page(url)
+
+    if url.rstrip("/") != final_url.rstrip("/"):
+        print(f"網頁轉址：{url} -> {final_url}")
+
+    if len(page.text) < 100:
+
+        print(
+            "來源警告：網頁文字過少，"
+            "可能需要官方替代頁面或動態網頁支援"
+        )
+
+    return page, final_url
+
+
+# 升級執行標示
+
+original_main = main
+
+
+def main():
+
+    print("==========================")
+    print("Silver Expo 2.2 第一階段")
+    print("官方來源及日期辨識升級")
+    print("==========================")
+
+    original_main()
+
+    print("Silver Expo 2.2 第一階段執行完成")
+
 if __name__ == "__main__":
     main()
